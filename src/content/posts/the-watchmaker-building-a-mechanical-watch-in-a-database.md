@@ -255,13 +255,13 @@ Del Boy found his millions in a garage. I found a rotate function in PostgreSQL.
 
 ## Footnote: escapement, degrees not steps
 
-After this went out, I wanted to know how solid the escapement really is. The database checks the escape wheel every tenth of a degree, so what happens if that grid is made twice as fine, or four times as fine? Does anything move?
+After this went out, Reddit user [Discordbothost](https://www.reddit.com/user/Discordbothost/) asked a great question. The database checks the escape wheel every tenth of a degree, so if that grid is made finer, do the moments the wheel unlocks and drops move? Are they as steady as the wheel's travel over a whole minute? So I tried it, twice as fine and four times as fine.
 
-Nothing that matters. Over a whole minute, not one unlock, impulse, drop or lock moved, and the escape wheel still turned exactly ten times. Every time a tooth locks on a stone, the wheel is put back in exactly the same place, so small differences can't build up.
+The answer: they're rock steady. Over a whole minute, not one unlock, impulse, drop or lock moved, and the escape wheel still turned exactly ten times. Every time a tooth locks on a stone, the wheel is put back in exactly the same place, so small differences can't build up.
 
 The test did find one thing to fix. The solver only lets the wheel turn so far in one frame, and I had written that limit as 15 grid steps instead of 1.5 degrees. On a finer grid, 15 steps is a shorter distance, so the wheel was quietly slowed down. It only showed at the two moments the wheel moves fast: when a tooth is freed, and when it drops onto the next stone, where it landed a fraction of a millisecond late.
 
-The limit is now in degrees, and the watch runs exactly as before.
+The limit is now in degrees, and the watch runs exactly as before. Thanks, Discordbothost, for a question that made the watch better.
 
 ![One beat of the escapement, slowed right down: the wheel with its limit in degrees, solid, against the old limit in steps, dashed](/images/uploads/the-watchmaker/escapement_cap.gif)
 *One beat, slowed right down. Solid: the limit in degrees. Dashed: the old limit in steps, on a finer grid. They only part when the tooth is freed (A) and when it lands (B).*
