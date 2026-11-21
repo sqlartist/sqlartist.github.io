@@ -257,7 +257,7 @@ Del Boy found his millions in a garage. I found a rotate function in PostgreSQL.
 
 After this went out, Reddit user [Discordbothost](https://www.reddit.com/user/Discordbothost/) asked a great question. The database checks the escape wheel every tenth of a degree, so if that grid is made finer, do the moments the wheel unlocks and drops move? Are they as steady as the wheel's travel over a whole minute? So I tried it, twice as fine and four times as fine.
 
-The answer: they're rock steady. Over a whole minute, not one unlock, impulse, drop or lock moved, and the escape wheel still turned exactly ten times. Every time a tooth locks on a stone, the wheel is put back in exactly the same place, so small differences can't build up.
+The answer: they are stable. Over a whole minute, not one unlock, impulse, drop or lock moved, and the escape wheel still turned exactly ten times. Every time a tooth locks on a stone, the wheel is put back in exactly the same place, so small differences can't build up.
 
 The test did find one thing to fix. The solver only lets the wheel turn so far in one frame, and I had written that limit as 15 grid steps instead of 1.5 degrees. On a finer grid, 15 steps is a shorter distance, so the wheel was quietly slowed down. It only showed at the two moments the wheel moves fast: when a tooth is freed, and when it drops onto the next stone, where it landed a fraction of a millisecond late.
 
