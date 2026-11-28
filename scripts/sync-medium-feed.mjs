@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
 import { convertBody, frontmatter, slugify } from './medium-to-markdown.mjs';
-import { POSTS_DIR, isTeaser, localiseImages, mediumId, readPosts, relinkMedium, skippedIds, updateTitle } from './post-tools.mjs';
+import { POSTS_DIR, adoptBlogFirst, isTeaser, localiseImages, mediumId, readPosts, relinkMedium, skippedIds, updateTitle } from './post-tools.mjs';
 
 const MEDIUM_USER = process.env.MEDIUM_USER || 'trevor.dwyer';
 const FEED_URL = `https://medium.com/feed/@${MEDIUM_USER}`;
@@ -54,6 +54,7 @@ async function importFeed() {
       return;
     }
 
+    if (adoptBlogFirst(posts, $item.find('title').text().replace(/\s+/g, ' ').trim(), link)) return;
     const html = $item.find('content\\:encoded').text() || $item.find('description').text();
     const plain = cheerio.load(html).text();
     const tags = $item.find('category').map((_, c) => $(c).text()).get();

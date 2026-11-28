@@ -118,3 +118,18 @@ export async function localiseImages() {
   }
   console.log(`Images: ${downloaded} downloaded from Medium.`);
 }
+
+// A story Trevor wrote on the blog first has no mediumUrl. When the same title
+// later turns up from Medium, link that Medium copy to the blog post instead of
+// adding a second one. Returns the post it linked, if any.
+const titleKey = (t = '') => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+export function adoptBlogFirst(posts, title, mediumUrl) {
+  const key = titleKey(title);
+  const post = key && posts.find((p) => !p.mediumUrl && titleKey(field(p.fm, 'title')) === key);
+  if (!post || !mediumUrl) return undefined;
+  const fm = post.fm.replace(/^(title:.*)$/m, `$1\nmediumUrl: ${JSON.stringify(mediumUrl)}`);
+  fs.writeFileSync(post.file, post.text.replace(post.fm, fm));
+  Object.assign(post, { fm, text: post.text.replace(post.fm, fm), mediumUrl, id: mediumId(mediumUrl) });
+  console.log(`↔ ${post.slug} was on the blog first; linked to its Medium copy`);
+  return post;
+}

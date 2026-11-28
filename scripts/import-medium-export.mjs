@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
 import { convertBody, frontmatter, slugify } from './medium-to-markdown.mjs';
-import { POSTS_DIR, isTeaser, mediumId, readPosts, skippedIds, updateTitle } from './post-tools.mjs';
+import { POSTS_DIR, adoptBlogFirst, isTeaser, mediumId, readPosts, skippedIds, updateTitle } from './post-tools.mjs';
 
 const dir = process.argv[2];
 const fill = process.argv.includes('--fill');
@@ -25,7 +25,8 @@ function mediumSlug(url) {
   return last.replace(/-[0-9a-f]{8,12}$/, '');
 }
 
-const existing = new Map(readPosts().filter((p) => p.id).map((p) => [p.id, p]));
+const posts = readPosts();
+const existing = new Map(posts.filter((p) => p.id).map((p) => [p.id, p]));
 let imported = 0;
 let filled = 0;
 let retitled = 0;
@@ -60,6 +61,7 @@ for (const file of fs.readdirSync(dir).sort()) {
     continue;
   }
 
+  if (adoptBlogFirst(posts, title, mediumUrl)) continue;
   const slug = mediumSlug(mediumUrl) || slugify(title);
   const target = path.join(POSTS_DIR, `${slug}.md`);
   if (fill && fs.existsSync(target)) continue;

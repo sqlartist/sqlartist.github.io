@@ -81,6 +81,11 @@
       "name": "watchmaker-sql",
       "description": "A mechanical watch built from geometry in a database.",
       "url": "https://github.com/sqlartist/watchmaker-sql"
+    },
+    {
+      "name": "sqlite_in_sql_server",
+      "description": "1,000 standalone SQLite databases stored and queried inside SQL Server 2025.",
+      "url": "https://github.com/sqlartist/sqlite_in_sql_server"
     }
   ]
 }
