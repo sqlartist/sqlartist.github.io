@@ -1,0 +1,49 @@
+name: Sync from Medium
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # every morning
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: sync
+        run: npm run sync:medium
+      - name: Save new stories
+        run: |
+          git config user.name "blog-bot"
+          git config user.email "blog-bot@users.noreply.github.com"
+          git add src/content/posts public/images/medium
+          if git diff --cached --quiet; then
+            echo "Nothing new on Medium."
+          else
+            git commit -m "Sync new stories from Medium"
+            git push
+          fi
+      - name: Ask for the full text of cut-off stories
+        if: steps.sync.outputs.teasers != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEASERS: ${{ steps.sync.outputs.teasers }}
+        run: |
+          printf '%s\n' \
+            "Medium only sent the opening of these stories, so they are saved as hidden drafts and are not on the blog yet:" \
+            "" "$TEASERS" "" \
+            "To publish them in full, either:" \
+            "" \
+            "1. Open the story in Pages CMS (app.pagescms.org), paste the full text over the opening, untick Draft and save." \
+            "2. Or download your Medium export (Settings, Security and apps, Download your information), keep the zip on your own PC and import it locally with scripts/import-medium-export.mjs. Never upload the export to GitHub: this repository is public and the export holds private account details." \
+            > body.md
+          gh issue create --title "Full text needed for new Medium stories" --body-file body.md

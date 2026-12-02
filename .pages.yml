@@ -1,0 +1,215 @@
+# Pages CMS (https://pagescms.org) – the browser editor for this blog.
+# Sign in at https://app.pagescms.org with GitHub and open this repository.
+media:
+  input: public/images/uploads
+  output: /images/uploads
+
+content:
+  - name: posts
+    label: Stories
+    type: collection
+    path: src/content/posts
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle
+        description: The line under the title, like Medium's subtitle.
+        type: string
+      - name: date
+        label: Published
+        type: date
+        required: true
+        options:
+          time: true
+      - name: updated
+        label: Last updated
+        description: Optional. Leave empty and the date of your last edit is used. Only shown when it's a day or more after Published.
+        type: date
+      - name: cover
+        label: Cover image
+        description: Shown on the home page and when the story is shared.
+        type: image
+      - name: tags
+        label: Topics
+        description: For example SQL Server, Retro Computing, Life.
+        type: string
+        list: true
+      - name: repo
+        label: GitHub repository
+        description: Optional. Adds a "Run it in SQL" box to the story.
+        type: string
+      - name: runSteps
+        label: How to run it
+        type: text
+      - name: runSql
+        label: T-SQL to show in the box
+        type: code
+        options:
+          language: sql
+      - name: era
+        label: Era the story looks back to
+        description: Used by the hypercube.
+        type: select
+        options:
+          values: ["1980s", "1990s", "2000s", "Today"]
+        default: Today
+      - name: pinned
+        label: Pin to the top of the home page
+        description: Stories are listed newest first by their Published date. Pinned stories come before all others.
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft (hidden from the site)
+        type: boolean
+        default: true
+      - name: mediumUrl
+        label: Medium link
+        description: Optional. The story's address on Medium. Shown as "This story on Medium" at the end of the story; links to it from other stories go to this blog copy instead.
+        type: string
+      - name: canonicalUrl
+        label: Original address
+        description: Optional. Only fill this in if the story was first published somewhere else.
+        type: string
+      - name: body
+        label: Story
+        type: rich-text
+
+  - name: glossary
+    label: Glossary
+    type: collection
+    path: src/content/glossary
+    filename: "{primary}.md"
+    view:
+      primary: term
+      fields: [term, category, year]
+      sort: [term]
+    fields:
+      - { name: term, label: Term, type: string, required: true }
+      - { name: year, label: Year, type: string }
+      - name: category
+        label: Section
+        type: select
+        options:
+          values: ["Computers", "Games & Demos", "People", "TV & Film", "Life in Britain", "Other"]
+      - { name: what, label: What it is, type: text }
+      - name: posts
+        label: Related stories
+        description: The story's file name, without .md
+        type: string
+        list: true
+      - { name: body, label: Why it mattered, type: rich-text }
+
+  - name: projects
+    label: Projects
+    description: The Projects page (finished) and the What's next page (on the bench and ideas, with a vote button).
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, status, group, draft]
+      sort: [status, group, order]
+      default:
+        sort: order
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: status
+        label: Status
+        description: "Made = on the Projects page. On the bench and Idea = on What's next, with a vote button."
+        type: select
+        options:
+          values:
+            - { value: made, label: Made }
+            - { value: bench, label: On the bench }
+            - { value: idea, label: Idea }
+        default: idea
+      - name: group
+        label: Group
+        description: The heading it sits under on the Projects page.
+        type: select
+        options:
+          values: ["Games", "Other computers", "Language and search", "Sound", "Shape and space", "Close to home", "Not SQL, but mine", "On the bench", "Ideas"]
+      - name: order
+        label: Order
+        description: Lower numbers come first within a group.
+        type: number
+        default: 100
+      - name: posts
+        label: Stories
+        description: The story's file name, without .md. Put the main story first.
+        type: string
+        list: true
+      - { name: code, label: Code link, type: string, description: "Optional. Usually the GitHub repository." }
+      - { name: codeLabel, label: Code button text, type: string, default: Code }
+      - name: draft
+        label: Draft (hidden from the site)
+        type: boolean
+        default: true
+      - { name: body, label: Description, type: rich-text }
+
+  - name: site
+    label: View counts
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - name: minViewsToShow
+        label: Show a page's view count from
+        description: View counts stay hidden until a page reaches this many. 0 shows them all.
+        type: number
+      - { name: goatcounter, label: GoatCounter address, type: string, description: "Leave as it is." }
+
+  - name: comments
+    label: Comments & feedback
+    type: file
+    path: src/data/comments.json
+    format: json
+    fields:
+      - name: feedbackKey
+        label: Feedback form key
+        description: The access key Web3Forms emailed you. Leave empty to hide the feedback form.
+        type: string
+      - { name: category, label: Discussion category, type: string, description: "Leave as it is." }
+      - { name: repo, label: Repository, type: string, description: "Leave as it is." }
+      - { name: repoId, label: Repository id, type: string, description: "Leave as it is." }
+      - { name: categoryId, label: Category id, type: string, description: "Filled in automatically." }
+
+  - name: profile
+    label: Profile
+    type: file
+    path: src/data/profile.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: alias, label: Handle, type: string }
+      - { name: siteTitle, label: Site title, type: string }
+      - { name: tagline, label: Tagline, type: text }
+      - { name: avatar, label: Profile photo, type: image }
+      - { name: location, label: Location, type: string }
+      - { name: bio, label: About me, type: text }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: url, label: Address, type: string }
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: description, label: Description, type: string }
+          - { name: url, label: Address, type: string }

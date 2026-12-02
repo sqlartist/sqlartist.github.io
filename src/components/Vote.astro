@@ -1,0 +1,54 @@
+---
+// One-click "I'd read that" vote. No sign-in and no cookies: the vote is a GoatCounter event named vote/<id>,
+// and the browser remembers locally that it has voted so the button stays ticked.
+import site from '../data/site.json';
+
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<div class="vote" data-site={site.goatcounter} data-id={id} data-title={title}>
+  <button type="button" class="vote-btn" aria-pressed="false">
+    <span class="vote-icon" aria-hidden="true">▲</span>
+    <span class="vote-label">I'd read that</span>
+  </button>
+  <span class="vote-count" aria-live="polite"></span>
+</div>
+
+<script>
+  import { fetchCount, countEvent, plural } from '../scripts/goat';
+
+  const store = {
+    get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} },
+  };
+
+  document.querySelectorAll<HTMLElement>('.vote').forEach(async (box) => {
+    const id = box.dataset.id!;
+    const path = `vote/${id}`;
+    const btn = box.querySelector<HTMLButtonElement>('.vote-btn')!;
+    const label = box.querySelector<HTMLElement>('.vote-label')!;
+    const out = box.querySelector<HTMLElement>('.vote-count')!;
+    let count = await fetchCount(box.dataset.site!, path);
+
+    const show = () => { out.textContent = count ? plural(count, 'vote', 'votes') : ''; };
+    const markVoted = () => {
+      btn.setAttribute('aria-pressed', 'true');
+      btn.disabled = true;
+      label.textContent = 'Voted';
+    };
+
+    show();
+    if (store.get(`vote:${id}`)) markVoted();
+
+    btn.addEventListener('click', () => {
+      if (!countEvent(path, `Vote: ${box.dataset.title}`)) {
+        out.textContent = 'Your browser blocked the vote counter. Tell me in the box below instead.';
+        return;
+      }
+      store.set(`vote:${id}`, new Date().toISOString());
+      if (count != null) count += 1;
+      markVoted();
+      show();
+    });
+  });
+</script>

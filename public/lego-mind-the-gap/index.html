@@ -1,0 +1,1845 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>My Head in Lego: Mind The Gap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* The sqlartist look, taken from sqlartist.github.io: navy and gold, Source Serif 4 for headings and reading,
+   Inter for everything you click, JetBrains Mono only for code. The SSMS editor stays SSMS dark, and each
+   pipeline band keeps the colour of the program that runs it. */
+:root {
+  --navy: #0b2545; --blue: #1d4e89; --blue-soft: #e8eff8;
+  --gold: #c9971c; --gold-bright: #e0b13a; --gold-soft: #fbf3df;
+  --bg: #ffffff; --surface: #ffffff; --alt: #f6f8fb; --sunk: #edf0f5; --ink: #1c2430; --muted: #5b6676; --line: #e3e8ef;
+  --accent: var(--gold); --accent-ink: #10213b;
+  --hero-bg: linear-gradient(135deg, #0b2545 0%, #13315c 60%, #1d4e89 100%);
+  --hero-text: #f5f7fb; --hero-soft: #d6deea; --hero-muted: #b9c6da;
+  --sql: #b3301c; --sql-bg: #f6e3df; --ps: #2a5aa0; --ps-bg: #e1e9f5; --bl: #b85b06; --bl-bg: #f8e8d6;
+  --py: #2b7046; --py-bg: #ddeee3; --ff: #55489a; --ff-bg: #e7e4f4;
+  /* the editor is SSMS dark in both themes; these are caption_frames.py's own colours */
+  --ed-bg: #1e1e1e; --ed-bar: #2d2d30; --ed-line: #3f3f46; --ed-ink: #dcdcdc; --ed-dim: #8b8b8b;
+  --ed-kw: #569cd6; --ed-str: #d69d85; --ed-com: #57a64a; --ed-num: #b5cea8; --ed-fn: #c586c0; --ed-var: #9cdcfe;
+  --ed-hot: rgba(255, 211, 107, .13); --ed-hot-edge: #ffd36b;
+  --stage: #efeff0;
+  --serif: "Source Serif 4", Charter, "Bitstream Charter", Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --blue: #7fb0ec; --blue-soft: #15243a; --gold: #e3b341; --gold-soft: #2a2414;
+    --bg: #0d1420; --surface: #111a29; --alt: #111a29; --sunk: #1a2539; --ink: #e4e9f1; --muted: #9aa6b8; --line: #223049;
+    --hero-bg: linear-gradient(135deg, #081a33 0%, #0e2546 60%, #163a6b 100%);
+    --sql: #ff8f7c; --sql-bg: #3a211d; --ps: #8db4f2; --ps-bg: #1c2940; --bl: #f6a855; --bl-bg: #3b2a17;
+    --py: #84d4a1; --py-bg: #183223; --ff: #b9aef3; --ff-bg: #29243f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --blue: #7fb0ec; --blue-soft: #15243a; --gold: #e3b341; --gold-soft: #2a2414;
+  --bg: #0d1420; --surface: #111a29; --alt: #111a29; --sunk: #1a2539; --ink: #e4e9f1; --muted: #9aa6b8; --line: #223049;
+  --hero-bg: linear-gradient(135deg, #081a33 0%, #0e2546 60%, #163a6b 100%);
+  --sql: #ff8f7c; --sql-bg: #3a211d; --ps: #8db4f2; --ps-bg: #1c2940; --bl: #f6a855; --bl-bg: #3b2a17;
+  --py: #84d4a1; --py-bg: #183223; --ff: #b9aef3; --ff-bg: #29243f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; }
+/* SQL readers should see >= and <=, not the font's ≥ and ≤ ligatures */
+code, pre, .rule, .cap, .note, table.rg, .life-vals, .hand, .cross-body, .loop-head { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+.page { max-width: 1240px; margin: 0 auto; padding-block: 8px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- the blog's header bar */
+.site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.site-header .bar { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+.brand .mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: var(--navy);
+  color: var(--gold-bright); box-shadow: inset 0 0 0 2px var(--gold); font: 600 20px/1 var(--serif); }
+.site-nav { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.site-nav a { color: var(--muted); text-decoration: none; font-size: 15px; padding: 6px 10px; border-radius: 8px; }
+.site-nav a:hover { color: var(--ink); background: var(--alt); }
+.theme-toggle { width: 34px; height: 34px; display: grid; place-items: center; flex: none; border-radius: 999px;
+  border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
+.theme-toggle:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ---------- hero */
+.hero { background: var(--hero-bg); color: var(--hero-text); border-bottom: 4px solid var(--gold); }
+.hero-in { max-width: 1240px; margin: 0 auto;
+  padding: 56px max(16px, env(safe-area-inset-right, 0px)) 36px max(16px, env(safe-area-inset-left, 0px)); }
+.hero :focus-visible { outline-color: var(--gold-bright); }
+.eyebrow { font: 600 12px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+.hero .eyebrow { color: var(--gold-bright); }
+h1, h2 { text-wrap: balance; margin: 0; }
+h1 { font: 600 clamp(34px, 5.4vw, 56px)/1.1 var(--serif); letter-spacing: -.015em; }
+h2 { font: 700 clamp(23px, 2.8vw, 28px)/1.25 var(--sans); letter-spacing: -.015em; }
+.lede { font: 400 clamp(18px, 2vw, 21px)/1.55 var(--serif); color: var(--hero-soft); max-width: 62ch; margin: 18px 0 0; }
+.byline { display: flex; align-items: center; gap: 12px; margin: 26px 0 0; font-size: 15px; line-height: 1.3; text-decoration: none; width: fit-content; }
+.byline b { display: block; font-weight: 600; }
+.byline .handle { color: var(--hero-muted); }
+.avatar { width: 44px; height: 44px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
+  background: var(--navy); color: var(--gold-bright); box-shadow: 0 0 0 2px var(--gold); font: 700 17px/1 var(--serif); }
+.spec { display: flex; flex-wrap: wrap; gap: 0; margin: 30px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16); }
+.spec div { display: flex; flex-direction: column-reverse; padding: 12px 22px 12px 0; margin-right: 22px; border-right: 1px solid rgba(255,255,255,.16); }
+.spec div:last-child { border-right: 0; margin-right: 0; }
+.spec dt { font: 500 12.5px/1.3 var(--sans); color: var(--hero-muted); }
+.spec dd { margin: 0 0 2px; font: 700 22px/1.1 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: #ffffff; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 18px 0 0; font: 500 14.5px/1.4 var(--sans); }
+.jump a { text-decoration: none; color: var(--hero-soft); }
+.jump a:hover { color: #ffffff; text-decoration: underline; text-decoration-color: var(--gold-bright); }
+
+.sec { margin-top: 64px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.sec-head > div { max-width: 72ch; min-width: 0; }
+.sec-head p { margin: 10px 0 0; font: 400 19px/1.6 var(--serif); }
+.sec-head p b { font-weight: 600; }
+.sec-head p code { font-size: .8em; }
+
+/* ---------- pipeline */
+.flow { display: flex; flex-direction: column; }
+.lane { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 0 18px; }
+.lane-name { background: var(--lane-bg); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.lane-name strong { font: 700 17px/1.2 var(--sans); letter-spacing: -.01em; color: var(--lane); }
+.lane-name span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.lane-name code { color: var(--ink); }
+.lane-body { display: flex; flex-direction: column; min-width: 0; padding-block: 2px; }
+.lane.sql { --lane: var(--sql); --lane-bg: var(--sql-bg); }
+.lane.ps { --lane: var(--ps); --lane-bg: var(--ps-bg); }
+.lane.bl { --lane: var(--bl); --lane-bg: var(--bl-bg); }
+.lane.py { --lane: var(--py); --lane-bg: var(--py-bg); }
+.lane.ff { --lane: var(--ff); --lane-bg: var(--ff-bg); }
+
+details.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+details.step > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid; gap: 4px; }
+details.step > summary::-webkit-details-marker { display: none; }
+details.step > summary:hover .more { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); }
+.st-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.st-title b { font: 600 15px/1.3 var(--mono); color: var(--lane); }
+.st-title .file { font: 400 12.5px/1.3 var(--mono); color: var(--muted); }
+.st-text { max-width: 78ch; }
+.more { font: 600 13px/1.3 var(--sans); color: var(--blue); margin-top: 2px; text-underline-offset: 3px; }
+.more::after { content: "Show the code  ▾"; }
+details[open] > summary .more::after { content: "Hide the code  ▴"; }
+.st-detail { padding: 0 16px 16px; display: grid; gap: 12px; min-width: 0; }
+.st-detail p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 80ch; }
+.st-detail table.plain { border-collapse: collapse; font-size: 13.5px; width: 100%; min-width: 640px; }
+.st-detail table.plain th, .st-detail table.plain td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.st-detail table.plain th { font: 600 12.5px/1.3 var(--sans); color: var(--muted); }
+.st-detail table.plain td { font-variant-numeric: tabular-nums; }
+.st-detail table.plain td code { font-size: 12.5px; }
+.scroll-x { overflow-x: auto; min-width: 0; }
+
+.hand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding-left: 22px; font: 500 13px/1.35 var(--sans); color: var(--muted); }
+.hand svg { flex: none; color: var(--lane); }
+.cross { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 0 18px; padding-block: 6px; }
+.cross-body { display: flex; align-items: center; gap: 12px; padding-left: 14px; min-width: 0; }
+.cross-body svg { flex: none; color: var(--ink); }
+.cross-body div { font-size: 14px; color: var(--muted); }
+.cross-body strong { font: 600 13.5px/1.4 var(--mono); color: var(--ink); }
+.cross-body .data { display: block; }
+
+.loop { border: 2px dashed var(--lane); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; margin-top: 2px; }
+.loop-head, .loop-foot { font: 600 13.5px/1.4 var(--mono); color: var(--lane); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 2px 4px 10px; }
+.loop-foot { padding: 10px 4px 0; font: 500 13.5px/1.4 var(--sans); color: var(--muted); }
+.loop-head .now { font-weight: 500; color: var(--muted); }
+.loop-head .now b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.callout { margin: 0 0 22px; padding: 14px 20px; background: var(--alt); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; max-width: 900px; }
+.callout p { margin: 0; font: 400 18px/1.6 var(--serif); }
+.callout b { font-weight: 600; }
+.prose { max-width: 68ch; }
+.prose h2 { margin-bottom: 16px; }
+.prose p { margin: 0 0 16px; font: 400 19px/1.65 var(--serif); }
+.prose p:last-child { margin-bottom: 0; }
+.signoff { margin-top: 64px; max-width: 68ch; }
+.signoff p { margin: 0 0 10px; font: 400 19px/1.65 var(--serif); }
+.signoff .name { font-weight: 600; }
+
+/* the dark editor, used in the pipeline cards and the player */
+.ed { background: var(--ed-bg); color: var(--ed-ink); border-radius: 8px; border: 1px solid #000; min-width: 0; overflow: hidden; }
+.ed pre { margin: 0; padding: 12px 14px; font: 400 12.5px/1.55 var(--mono); overflow-x: auto; white-space: pre; tab-size: 4; }
+.k { color: var(--ed-kw); } .s { color: var(--ed-str); } .c { color: var(--ed-com); } .n { color: var(--ed-num); }
+.f { color: var(--ed-fn); } .v { color: var(--ed-var); } .d { color: var(--ed-dim); }
+table.rg { border-collapse: collapse; font: 400 12px/1.4 var(--mono); color: var(--ed-ink); font-variant-numeric: tabular-nums; }
+table.rg th, table.rg td { border: 1px solid var(--ed-line); padding: 3px 8px; white-space: nowrap; text-align: left; }
+table.rg th { background: var(--ed-bar); font-weight: 400; color: #c8c8c8; }
+table.rg td.rn, table.rg th.rn { color: var(--ed-dim); background: #252526; text-align: right; }
+table.rg td.num { text-align: right; }
+table.rg td.null { color: var(--ed-dim); font-style: italic; }
+table.rg td.act { background: rgba(255, 211, 107, .18); color: #fff3c8; }
+table.rg tr[data-i] { cursor: pointer; }
+table.rg tr[data-i]:hover td { background: #2a2d2e; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(255,255,255,.25); }
+.rg-wrap { overflow-x: auto; padding: 10px 14px 12px; }
+
+.gn-graph { overflow-x: auto; border-radius: 8px; border: 1px solid #000; background: #1d1d1d; }
+.gn-graph svg { display: block; width: 100%; min-width: 860px; height: auto; }
+
+/* ---------- player */
+.toggle { display: inline-flex; align-items: center; gap: 9px; font: 600 14px/1.2 var(--sans); cursor: pointer; user-select: none;
+  padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.toggle:hover { border-color: var(--gold); }
+.toggle input { width: 18px; height: 18px; accent-color: var(--blue); margin: 0; }
+.player { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.player.sql-on { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); }
+.stage-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.player:not(.sql-on) .stage-col { max-width: 1000px; width: 100%; margin: 0 auto; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--stage); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); outline-offset: 3px; }
+.stage canvas, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage canvas { cursor: grab; touch-action: pan-y; }
+.stage canvas.dragging { cursor: grabbing; }
+.stage video { object-fit: cover; background: #f2f2f2; }
+.badge { position: absolute; top: 10px; left: 10px; font: 500 12px/1.2 var(--sans); color: #3a3f47; background: rgba(255,255,255,.85); padding: 5px 9px; border-radius: 6px; pointer-events: none; }
+.stage-msg { position: absolute; inset: 0; display: grid; place-items: center; font: 500 14.5px/1.4 var(--sans); color: #4a4f57; text-align: center; padding: 20px; }
+.cap { position: absolute; left: 0; bottom: 0; pointer-events: none; font-family: Consolas, var(--mono); white-space: pre; color: var(--ed-ink); border-radius: 6px; background: rgba(30, 30, 30, .84); }
+
+.controls { display: flex; flex-direction: column; gap: 8px; }
+.scrub { position: relative; height: 40px; }
+.phasebar { position: absolute; inset: 9px 0; display: flex; border-radius: 5px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.phasebar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 10.5px/22px var(--sans); padding: 0 5px; border-right: 1px solid rgba(0,0,0,.18); }
+.phasebar span:last-child { border-right: 0; }
+#range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+#range::-webkit-slider-runnable-track { height: 40px; background: transparent; }
+#range::-webkit-slider-thumb { -webkit-appearance: none; width: 5px; height: 40px; background: var(--gold); border-radius: 3px; box-shadow: 0 0 0 2px var(--surface); }
+#range::-moz-range-track { height: 40px; background: transparent; }
+#range::-moz-range-thumb { width: 5px; height: 40px; background: var(--gold); border: 0; border-radius: 3px; box-shadow: 0 0 0 2px var(--surface); }
+#range:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ctl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+button { font: inherit; color: inherit; }
+.play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--gold); color: var(--accent-ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+.play:hover { background: var(--gold-bright); }
+.icon { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font: 600 18px/1 var(--sans); flex: none; }
+.icon:hover { border-color: var(--gold); }
+.readout { font: 500 14px/1.3 var(--sans); font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-right: auto; }
+.readout b { font-weight: 700; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: var(--blue-soft); font: 600 12.5px/1.3 var(--sans); }
+.chip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); padding: 2px; }
+.seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font: 500 13px/1.2 var(--sans); cursor: pointer; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+.mini { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1.2 var(--sans); color: var(--muted); cursor: pointer; }
+.mini input { accent-color: var(--blue); margin: 0; }
+select { font: 500 13px/1.2 var(--sans); padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+
+.editor { position: relative; min-width: 0; min-height: 420px; }
+.editor-in { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--ed-bg); border-radius: 10px; border: 1px solid #000; overflow: hidden; color: var(--ed-ink); }
+.ed-tabs { display: flex; align-items: stretch; background: var(--ed-bar); border-bottom: 1px solid #000; flex: none; }
+.ed-tabs button { border: 0; background: transparent; color: #a9a9a9; font: 500 12px/1 var(--mono); padding: 11px 14px; cursor: pointer; border-right: 1px solid #1a1a1a; }
+.ed-tabs button[aria-selected="true"] { background: var(--ed-bg); color: #ffffff; box-shadow: inset 0 2px 0 var(--ed-hot-edge); }
+.ed-tabs .ed-frame { margin-left: auto; align-self: center; padding: 0 12px; font: 500 12px/1 var(--mono); color: #c8c8c8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ed-scroll { flex: 1; overflow: auto; padding: 8px 0 14px; }
+.ed-scroll pre { margin: 0; padding: 0 14px; font: 400 12.5px/1.5 var(--mono); white-space: pre; }
+.ed-scroll .note { margin: 0; padding: 1px 14px; font: 400 12.5px/1.5 var(--mono); white-space: pre-wrap; color: var(--ed-com); }
+.ed-scroll .note.dim { color: var(--ed-dim); }
+.ed-scroll .note.hot { background: var(--ed-hot); box-shadow: inset 3px 0 0 var(--ed-hot-edge); color: #e9d58a; padding-block: 4px; margin-block: 4px 2px; }
+.ed-scroll .gap { height: 10px; }
+.ed-scroll .rg-wrap { padding: 6px 14px 4px; }
+.ed-scroll .msg { padding: 0 14px; font: 400 12px/1.5 var(--mono); color: #c8c8c8; }
+.ed-scroll button.linkish { background: none; border: 0; padding: 0; color: var(--ed-var); text-decoration: underline; cursor: pointer; font: inherit; }
+.note-below { font: 400 16.5px/1.6 var(--serif); color: var(--muted); margin: 14px 0 0; max-width: 90ch; }
+/* the font shorthand above resets ligatures, so switch them off again for everything in an editor */
+.ed pre, .ed-scroll pre, .ed-scroll .note, .ed-scroll .msg, .stage .cap { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* ---------- lives */
+.rule { display: inline-block; margin: 14px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--ed-bg); color: var(--ed-ink); font: 400 13.5px/1.4 var(--mono); white-space: pre-wrap; max-width: 100%; }
+.lives { display: grid; gap: 4px; }
+.life-axis, .life { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 4px 18px; align-items: center; }
+.life-axis .phasebar { position: relative; inset: auto; height: 22px; }
+.life { width: 100%; border: 0; background: transparent; text-align: left; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; font: inherit; color: inherit; }
+.life:hover .life-track { box-shadow: inset 0 0 0 1px var(--gold); }
+.life-label strong { display: block; font-weight: 600; font-size: 15px; }
+.life-label span { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.life-right { display: grid; gap: 5px; min-width: 0; }
+.life-track { position: relative; height: 22px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+.life-track .bar { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.28); }
+.life-track .ph, .life-axis .ph { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--gold); }
+.life-vals { font: 400 12px/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.life-vals b { color: var(--ink); font-weight: 600; }
+
+/* ---------- the running cost under the player */
+.meter { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 8px 24px; padding: 10px 14px; background: var(--alt); border: 1px solid var(--line); border-radius: 10px; }
+.meter > div { display: flex; flex-direction: column; min-width: 0; }
+.lbl { font: 600 11px/1.3 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.meter b { font: 700 21px/1.2 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.sub { font: 400 12.5px/1.4 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mbar { gap: 5px; }
+.mbar .track { height: 10px; border-radius: 5px; background: var(--sunk); overflow: hidden; }
+.mbar .track i { display: block; height: 100%; width: 0; background: var(--gold); }
+.mbar a { color: var(--muted); }
+
+/* ---------- build it for real */
+.lane.kit { --lane: var(--sql); --lane-bg: var(--sql-bg); }
+.kit-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
+.kit-card > * { min-width: 0; }
+.kit-card h3 { font: 600 28px/1.15 var(--serif); letter-spacing: -.01em; margin: 0 0 6px; text-wrap: balance; }
+.kit-card p { margin: 0; color: var(--muted); font-size: 15px; max-width: 80ch; }
+.kit-card h4 { margin: 0 0 8px; font: 600 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--gold); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--alt); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tile b { font: 700 25px/1.15 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.tile.total { background: var(--hero-bg); border-color: transparent; color: var(--hero-text); box-shadow: inset 0 -3px 0 var(--gold); }
+.tile.total .lbl, .tile.total .sub { color: var(--hero-muted); }
+table.parts { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.parts th, table.parts td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.parts th { font: 600 12.5px/1.3 var(--sans); color: var(--muted); }
+table.parts td.r, table.parts th.r { text-align: right; }
+table.parts tr.sum td { font-weight: 600; border-bottom: 0; border-top: 2px solid var(--ink); }
+.share { display: inline-block; height: 9px; border-radius: 2px; background: var(--lane); vertical-align: 0; margin-right: 8px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; }
+.way { border-top: 3px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.way.here { border-top-color: var(--gold); }
+.way b { font: 700 22px/1.2 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.way span:last-child { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.src { font-size: 13px !important; }
+.export { border: 1px solid var(--line); background: var(--gold-soft); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
+.scope { display: flex; flex-wrap: wrap; gap: 10px 26px; border: 0; margin: 0; padding: 0; }
+.scope legend { padding: 0; margin-bottom: 8px; }
+.scope label { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; }
+.scope input { accent-color: var(--blue); margin: 4px 0 0; }
+.scope strong { display: block; font-weight: 600; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { border: 1px solid transparent; border-radius: 999px; padding: 10px 18px; font: 600 14px/1.2 var(--sans); cursor: pointer; background: var(--gold); color: var(--accent-ink); display: inline-flex; gap: 9px; align-items: center; }
+.btn:hover:not(:disabled) { background: var(--gold-bright); }
+.btn.secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn.secondary:hover:not(:disabled) { background: var(--surface); border-color: var(--gold); }
+.btn:disabled { opacity: .55; cursor: progress; }
+#exportStatus { font: 500 13.5px/1.4 var(--sans); color: var(--ink); min-height: 1.4em; }
+
+/* ---------- the blog's author card */
+.site-foot { margin-top: 72px; display: grid; gap: 20px; }
+.author-card { display: flex; align-items: center; gap: 18px; padding: 24px; max-width: 760px; background: var(--alt); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; }
+.author-card p { margin: 0; }
+.author-card .avatar { width: 64px; height: 64px; font-size: 25px; }
+.author-card .label { font: 600 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--gold); }
+.author-card .name { font: 700 22px/1.25 var(--sans); margin: 2px 0 4px; }
+.author-card .muted { color: var(--muted); }
+.credit { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; max-width: 90ch; }
+
+@media (max-width: 980px) {
+  .player.sql-on { grid-template-columns: minmax(0, 1fr); }
+  .editor { min-height: 0; }
+  .editor-in { position: static; max-height: 640px; }
+}
+@media (max-width: 760px) {
+  .site-nav a.opt { display: none; }
+  .hero-in { padding-top: 40px; }
+  .lane, .cross { grid-template-columns: minmax(0, 1fr); }
+  .lane-name { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 14px; margin-bottom: 10px; }
+  .cross > span:first-child { display: none; }
+  .cross-body { padding-left: 8px; }
+  .life-axis, .life { grid-template-columns: minmax(0, 1fr); }
+  .life-axis > span:first-child { display: none; }
+  .badge { font-size: 10.5px; padding: 4px 7px; top: 6px; left: 6px; right: 6px; width: fit-content; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ways { grid-template-columns: minmax(0, 1fr); }
+  .meter { grid-template-columns: 1fr 1fr; }
+  .mbar { grid-column: 1 / -1; }
+  .spec div { padding-right: 14px; margin-right: 14px; }
+  .spec dd { font-size: 19px; }
+  .author-card { padding: 18px; gap: 14px; }
+  .author-card .avatar { width: 52px; height: 52px; font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<script>
+  /* same switch as the blog: remembers light or dark under the same "theme" key */
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  document.addEventListener("click", ev => {
+    if (!ev.target.closest(".theme-toggle")) return;
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  });
+</script>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="https://sqlartist.github.io/"><span class="mark" aria-hidden="true">S</span><span>sqlartist</span></a>
+    <nav class="site-nav" aria-label="sqlartist">
+      <a href="https://sqlartist.github.io/">Stories</a>
+      <a class="opt" href="https://sqlartist.github.io/hypercube/">Hypercube</a>
+      <a class="opt" href="https://sqlartist.github.io/timeline/">Timeline</a>
+      <a class="opt" href="https://sqlartist.github.io/glossary/">Glossary</a>
+      <a href="https://sqlartist.github.io/about/">About</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in intro">
+    <p class="eyebrow">Lego · SQL Server 2025 · Blender</p>
+    <h1>My Head in Lego: Mind The Gap</h1>
+    <p class="lede">Last time I built my head out of Lego inside SQL Server and made a video of it. Two questions came back. How was the video made? And what would the bricks cost? This page answers both, and you can take the parts list away with you.</p>
+    <a class="byline" href="https://sqlartist.github.io/about/"><span class="avatar" aria-hidden="true">TD</span><span><b>Trevor Dwyer</b><span class="handle">@sqlartist</span></span></a>
+    <dl class="spec">
+      <div><dt>bricks in the script</dt><dd>8,669</dd></div>
+      <div><dt>studs</dt><dd>30,614</dd></div>
+      <div><dt>frame numbers per brick</dt><dd>T1–T4</dd></div>
+      <div><dt>files handed to Blender</dt><dd>2</dd></div>
+      <div><dt>frames at 30 fps</dt><dd>1,193</dd></div>
+      <div><dt>per frame, RTX 5090</dt><dd>≈1.1 s</dd></div>
+      <div><dt>in UK Pick a Brick bricks</dt><dd>£1,009</dd></div>
+    </dl>
+    <nav class="jump" aria-label="On this page">
+      <a href="#intro">If you missed the last one ↓</a>
+      <a href="#pipeline">How the video was made ↓</a>
+      <a href="#kit">Build it for real ↓</a>
+      <a href="#watch">Watch it with the SQL ↓</a>
+      <a href="#lives">One brick, four numbers ↓</a>
+    </nav>
+  </div>
+</section>
+
+<div class="page">
+
+  <!-- ===================================================================== intro -->
+  <section class="sec prose" id="intro" aria-labelledby="h-intro">
+    <h2 id="h-intro">If you missed the last one</h2>
+    <p>In <a href="https://sqlartist.github.io/posts/i-built-my-head-out-of-lego-inside-sql-server-2025/">I Built My Head Out of Lego. Inside SQL Server 2025.</a> I took a 3D model of my own head, loaded it into SQL Server and had T-SQL turn it into bricks. Then I noticed I'd built myself without a brain, so I built one of those as well, and made a short video of the whole lot going together.</p>
+    <p>Two things came back from readers. They wanted to know how the video was made, because a database isn't the obvious place to start an animation. And they wanted to know what the bricks would cost if you built it for real.</p>
+    <p>Well, obviously building my head, not yours, would be weird. Well, not weird; pretty cool, actually. Build away.</p>
+    <p>So this is the follow-up, and I've tried to make it easy. There's a new video. This time the head gets a skull, which sits in the gap between the skin and the brain. Hence the title. Every step that made the video is below, and each card opens to show the code that does it. Every brick is priced at LEGO's own Pick a Brick shop. You can download the parts list, or the whole model as a file that BrickLink Studio opens.</p>
+    <p>None of it is special to my head. The database doesn't know it's a head. It gets a 3D model, fills it with bricks, colours them and counts them. Give it a different model and you get different bricks, and a parts list to go with them. Your own head, or anything else you like. The scripts are in the <a href="https://sqlartist.github.io/posts/i-built-my-head-out-of-lego-inside-sql-server-2025/">previous project</a>. This page is just the explanation.</p>
+    <p>The answer to the second question is £1,009, by the way.</p>
+  </section>
+
+  <!-- ===================================================================== pipeline -->
+  <section class="sec" id="pipeline" aria-labelledby="h-pipe">
+    <div class="sec-head">
+      <div>
+        <h2 id="h-pipe">How the video was made</h2>
+        <p>One script, <code>video_skull.ps1</code>, runs five programs one after another. Each coloured band below is one of them, and the labels between the cards say what gets handed on. Open any card to see the code.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <p><b>SQL Server doesn't draw a single frame.</b> It writes a script: a list of the bricks, each with up to four frame numbers saying when it arrives and when it leaves. That goes out once, as two CSV files. Blender has the lot before it draws frame 1, and from then on it asks every brick the same question: is this frame between your T1 and T2, or between your T3 and T4?</p>
+    </div>
+
+    <div class="flow">
+      <!-- SQL Server -->
+      <div class="lane sql">
+        <div class="lane-name"><strong>SQL Server 2025</strong><span>the <code>LegoSQL</code> database</span></div>
+        <div class="lane-body">
+          <details class="step">
+            <summary>
+              <span class="st-title"><b>lego.Brick</b><span class="file">built earlier by build.ps1, 07_Brain.sql, 09_Skull.sql</span></span>
+              <span class="st-text">Three finished models, one row per brick: where it sits (X and Z in studs, Y in layers), how big it is (SizeX × SizeZ), its part and its colour.</span>
+              <span class="more"></span>
+            </summary>
+            <div class="st-detail">
+              <div class="ed">
+<pre class="code" data-lang="sql">SELECT Model = m.Name, Bricks = COUNT(*), Studs = SUM(b.SizeX * b.SizeZ)
+FROM lego.Brick AS b
+JOIN lego.Model AS m ON m.ModelID = b.ModelID
+WHERE m.ModelID IN (2, 4, 6)
+GROUP BY m.Name;</pre>
+                <div class="rg-wrap"><table class="rg">
+                  <tr><th class="rn"></th><th>Model</th><th>Bricks</th><th>Studs</th></tr>
+                  <tr><td class="rn">1</td><td>Trevor head (2x life size)</td><td class="num">4149</td><td class="num">14544</td></tr>
+                  <tr><td class="rn">2</td><td>Trevor skull (2x life size)</td><td class="num">2347</td><td class="num">10412</td></tr>
+                  <tr><td class="rn">3</td><td>Trevor brain in skull (2x life size)</td><td class="num">2173</td><td class="num">5658</td></tr>
+                </table></div>
+              </div>
+              <p>A stud is 8 mm and a layer is 9.6 mm, so the grid numbers are all Blender needs to place a brick. Every brick is one layer tall, which is why studs and voxels come to the same 30,614.</p>
+            </div>
+          </details>
+
+          <div class="hand"><svg width="14" height="30" viewBox="0 0 14 30" aria-hidden="true"><path d="M7 1v24M2 20l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>8,669 brick rows</span></div>
+
+          <details class="step">
+            <summary>
+              <span class="st-title"><b>lego.SkullVideoTimeline</b><span class="file">sql/10_SkullVideo.sql</span></span>
+              <span class="st-text">This is the director. It puts the bricks in a queue with <code>ROW_NUMBER()</code> and turns each brick's place in the queue into a frame number: start + n / rate. Integer division does the pacing, so 14 brain bricks share each frame. Six steps, A to F, one for each act.</span>
+              <span class="more"></span>
+            </summary>
+            <div class="st-detail">
+              <div class="ed">
+<pre class="code" data-lang="sql">/* every brick gets an angle round the head, so each layer is laid in a ring */
+Angle = ATN2(b.Z + b.SizeZ / 2.0 - @cz, b.X + b.SizeX / 2.0 - @cx + 1e-9),   -- ATN2(0, 0) is an error
+
+/* C. The brain, up the spinal cord */
+DECLARE @StartC int = @EndB + @Hold / 2;                                      -- 359
+WITH C AS (SELECT T1, n = ROW_NUMBER() OVER (ORDER BY Y, Angle) - 1
+           FROM #T WHERE ModelID = @BrainModelID)
+UPDATE C SET T1 = @StartC + n / @BrainRate;                                   -- 359 + n / 14</pre>
+              </div>
+              <div class="scroll-x">
+                <table class="plain">
+                  <tr><th>Step</th><th>Sets</th><th>Which bricks</th><th>ORDER BY</th><th>Per frame</th><th>Frames</th></tr>
+                  <tr><td>A · build</td><td><code>T1</code></td><td>head, Y ≤ 53 (@Stop)</td><td><code>Y, Angle</code></td><td>18</td><td>1–205</td></tr>
+                  <tr><td>B · rewind</td><td><code>T2</code></td><td>head, 12 &lt; Y ≤ 53</td><td><code>Y DESC, Angle DESC</code></td><td>50</td><td>277–341</td></tr>
+                  <tr><td>C · brain</td><td><code>T1</code></td><td>brain</td><td><code>Y, Angle</code></td><td>14</td><td>359–514</td></tr>
+                  <tr><td>D · skull</td><td><code>T1</code></td><td>skull</td><td><code>Y, Angle</code></td><td>16</td><td>532–678</td></tr>
+                  <tr><td>E · skin</td><td><code>T3</code></td><td>head, Y &gt; 12 (@Back)</td><td><code>Y, Angle</code></td><td>24</td><td>750–902</td></tr>
+                  <tr><td>F · cutaway</td><td><code>T4</code> head, <code>T2</code> skull</td><td>InCut = 1</td><td><code>head first, Y DESC</code></td><td>8</td><td>938–1043</td></tr>
+                </table>
+              </div>
+              <p>The gaps between the steps are <code>@Hold</code> frames (36, or 72 when doubled). Nothing in the script changes then, and the camera does the work.</p>
+            </div>
+          </details>
+
+          <div class="hand"><svg width="14" height="30" viewBox="0 0 14 30" aria-hidden="true"><path d="M7 1v24M2 20l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>UPDATE … SET T1, T2, T3, T4 · INSERT 9 phases</span></div>
+
+          <details class="step">
+            <summary>
+              <span class="st-title"><b>lego.VideoScript + lego.VideoPhase</b><span class="file">the script, in two tables</span></span>
+              <span class="st-text">One row per brick with up to four frame numbers. T1 and T2 bound its first life on screen, T3 and T4 its second, and NULL means never. Nine more rows hold the phases: a name, a frame range and a caption.</span>
+              <span class="more"></span>
+            </summary>
+            <div class="st-detail">
+              <div class="ed">
+<pre class="code" data-lang="sql">-- a brick is on screen at frame @Frame when
+WHERE (@Frame >= T1 AND @Frame < T2) OR (@Frame >= T3 AND @Frame < T4)
+
+-- one real brick for each of the eight life stories
+SELECT BrickID, T1, T2, T3, T4 FROM lego.VideoScript WHERE BrickID IN (…);</pre>
+                <div class="rg-wrap" id="vsSample"><span class="d">loading…</span></div>
+<pre class="code" data-lang="sql">SELECT Seq, Phase, FromFrame, ToFrame, Caption FROM lego.VideoPhase ORDER BY Seq;</pre>
+                <div class="rg-wrap" id="vpGrid"></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="cross"><span></span>
+        <div class="cross-body">
+          <svg width="16" height="44" viewBox="0 0 16 44" aria-hidden="true"><path d="M8 1v38M2 33l6 8 6-8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+          <div><span class="data"><strong>script.csv</strong> · 8,669 lines &nbsp; <strong>phases.csv</strong> · 9 lines</span>The only data that ever leaves SQL Server. NULL can't travel in a CSV, so it goes as -1.</div>
+        </div>
+      </div>
+
+      <!-- PowerShell -->
+      <div class="lane ps">
+        <div class="lane-name"><strong>PowerShell</strong><span><code>video_skull.ps1</code> with <code>sqlcmd</code></span></div>
+        <div class="lane-body">
+          <details class="step">
+            <summary>
+              <span class="st-title"><b>video_skull.ps1</b><span class="file">the one script that runs everything</span></span>
+              <span class="st-text">Runs the SQL files, grows a fresh skull and brain, calls <code>lego.SkullVideoTimeline</code>, exports both tables with <code>sqlcmd</code>, then starts Blender with no window and hands it the two file names.</span>
+              <span class="more"></span>
+            </summary>
+            <div class="st-detail">
+              <div class="ed">
+<pre class="code" data-lang="ps">Invoke-Sql "SELECT b.ModelID, b.X, b.Y, b.Z, b.SizeX, b.SizeZ, c.Hex,
+                   ISNULL(s.T1, -1), ISNULL(s.T2, -1), ISNULL(s.T3, -1), ISNULL(s.T4, -1)
+            FROM lego.VideoScript AS s
+            JOIN lego.Brick  AS b ON b.BrickID  = s.BrickID
+            JOIN lego.Colour AS c ON c.ColourID = b.ColourID
+            ORDER BY COALESCE(s.T1, s.T3);" -OutFile $script
+Invoke-Sql "SELECT Seq, Phase, FromFrame, ToFrame, Caption FROM lego.VideoPhase ORDER BY Seq;" -OutFile $phases
+
+&amp; $Blender -b --factory-startup -noaudio --python tools\render_video.py -- $script $frames `
+    --phases $phases --fstop 5.6 --view AgX --backdrop 3.5 --exposure 0.15 --res 1920x1080 --samples 64</pre>
+              </div>
+              <p>The first three lines of <code>script.csv</code>. Columns: ModelID, X, Y, Z, SizeX, SizeZ, Hex, T1, T2, T3, T4.</p>
+              <div class="ed">
+<pre class="code" data-lang="csv">2,15,1,31,8,2,D7BA8C,1,-1,-1,-1
+2,21,2,29,8,2,D7BA8C,1,-1,-1,-1
+2,23,1,31,6,2,D7BA8C,1,-1,-1,-1</pre>
+              </div>
+              <p>That's a Tan 2 × 8 on layer 1 of the neck: it arrives on frame 1 and never leaves.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="cross"><span></span>
+        <div class="cross-body">
+          <svg width="16" height="44" viewBox="0 0 16 44" aria-hidden="true"><path d="M8 1v38M2 33l6 8 6-8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+          <div><span class="data"><strong>blender -b --python render_video.py -- script.csv frames …</strong></span>Blender starts headless with the script file as an argument.</div>
+        </div>
+      </div>
+
+      <!-- Blender -->
+      <div class="lane bl">
+        <div class="lane-name"><strong>Blender 5.1</strong><span>headless, running <code>tools/render_video.py</code></span></div>
+        <div class="lane-body">
+          <details class="step">
+            <summary>
+              <span class="st-title"><b>Read the script into two point clouds</b><span class="file">render_video.py, runs once</span></span>
+              <span class="st-text">Python reads <code>script.csv</code> and builds two meshes that are only points: one per brick (8,669) and one per stud (30,614). Every point carries its brick's t1, t2, t3, t4, size and colour as attributes. -1 becomes NEVER, ten million.</span>
+              <span class="more"></span>
+            </summary>
+            <div class="st-detail">
+              <div class="ed">
+<pre class="code" data-lang="py">STUD, LAYER = 0.008, 0.0096            # metres
+NEVER = 1.0e7
+
+def world(x, layer, z):
+    """Lego grid -&gt; Blender metres: Z up, the face looking down -Y."""
+    return ((x - cx) * STUD, -(z - cz) * STUD, (layer - y0) * LAYER)
+
+for m, x, y, z, sx, sz, hx, t1, t2, t3, t4 in bricks:
+    times = {"t1": t(t1), "t2": t(t2), "t3": t(t3), "t4": t(t4)}      # -1 -&gt; NEVER
+    brick_pts.append((world(x + sx / 2, y + 0.5, z + sz / 2),
+                      dict(times, col=linear(hx), size=(sx * STUD - GAP, sz * STUD - GAP, LAYER - GAP))))
+    for i in range(sx):
+        for j in range(sz):                                          # a point for every stud
+            stud_pts.append((world(x + i + 0.5, y + 1, z + j + 0.5), dict(times, col=linear(hx))))</pre>
+              </div>
+              <p>The bricks never become 8,669 objects. They stay as points with numbers attached, which is what keeps Blender fast.</p>
+            </div>
+          </details>
+
+          <div class="hand"><svg width="14" height="30" viewBox="0 0 14 30" aria-hidden="true"><path d="M7 1v24M2 20l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>points with attributes t1 t2 t3 t4 size col</span></div>
+
+          <details class="step">
+            <summary>
+              <span class="st-title"><b>A camera shot for each phase</b><span class="file">render_video.py, runs once</span></span>
+              <span class="st-text"><code>phases.csv</code> becomes a shot list. Each phase name has a camera position, and Blender keyframes it on that phase's last frame and eases in between. So <code>lego.VideoPhase</code> directs the camera as well as the captions.</span>
+              <span class="more"></span>
+            </summary>
+            <div class="st-detail">
+              <div class="ed">
+<pre class="code" data-lang="py">SHOTS = {               # yaw, elevation, distance (m), look-at height (fraction of the head)
+    "start":   (-40, 30, 2.05, 0.45),
+    "build":   (-15, 30, 2.05, 0.45),
+    "empty":   (-10, 44, 1.80, 0.50),     # look down into the empty skull
+    "rewind":  (0, 28, 2.05, 0.40),
+    "brain":   (25, 22, 1.95, 0.48),
+    "skull":   (8, 12, 1.75, 0.50),       # turn to face the skull
+    "eyes":    (0, 8, 1.70, 0.54),        # push in on the eyes
+    "skin":    (30, 22, 2.00, 0.45),
+    "cutaway": (50, 26, 1.75, 0.55),      # the cut faces the camera
+    "end":     (80, 22, 1.85, 0.50),
+}
+keys = [(1, SHOTS["start"])] + [(to, SHOTS[name]) for name, _, to in phases]
+for frame, (yaw, elev, dist, look) in keys:
+    pivot.rotation_euler = (math.radians(-elev), 0, math.radians(yaw))
+    pivot.location = (0, 0, top * look)
+    cam.location = (0, -dist, 0)
+    pivot.keyframe_insert("rotation_euler", frame=frame)</pre>
+              </div>
+            </div>
+          </details>
+
+          <div class="hand"><svg width="14" height="30" viewBox="0 0 14 30" aria-hidden="true"><path d="M7 1v24M2 20l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>scene.frame_end = 1193 · bpy.ops.render.render(animation=True)</span></div>
+
+          <div class="loop" aria-label="Repeated for every frame">
+            <div class="loop-head"><span>for frame in 1 … 1,193:</span><span class="now">the player below is on frame <b data-live-frame>470</b></span></div>
+
+            <details class="step" open>
+              <summary>
+                <span class="st-title"><b>Geometry Nodes picks the bricks</b><span class="file">every frame</span></span>
+                <span class="st-text">The Scene Time node gives the frame number. Every point compares it with its own t1 to t4, and only the points that pass get a brick (or a stud) instanced on them. A new brick drops 3.5 cm over 6 frames and a leaving one lifts out the same way. It's the WHERE clause from <code>lego.VideoScript</code>, rebuilt out of nodes.</span>
+                <span class="more"></span>
+              </summary>
+              <div class="st-detail">
+                <div class="gn-graph" id="gnGraph" role="img" aria-label="The Geometry Nodes tree: Scene Time and four Named Attribute nodes feed four Compare nodes, two Ands and an Or, which drive the Selection of Instance on Points; a drop calculation feeds Translate Instances."></div>
+                <div class="ed">
+<pre class="code" data-lang="py"># (frame >= T1 and frame < T2) or (frame >= T3 and frame < T4)
+frame  = N.new("GeometryNodeInputSceneTime").outputs["Frame"]
+second = compare("GREATER_EQUAL", frame, t3)
+visible = boolean("OR",
+                  boolean("AND", compare("GREATER_EQUAL", frame, t1), compare("LESS_THAN", frame, t2)),
+                  boolean("AND", second, compare("LESS_THAN", frame, t4)))
+Lk.new(visible, inst.inputs["Selection"])          # only visible points get a brick
+
+# drop in: 1 -&gt; 0 over 6 frames after appearing, lift out: 0 -&gt; 1 over 6 frames before leaving
+appear  = t1 + (t3 - t1) * second
+drop_in = clamp((appear + DROP_FRAMES - frame) / DROP_FRAMES)
+leave   = t2 + (t4 - t2) * second
+lift    = clamp((frame - (leave - DROP_FRAMES)) / DROP_FRAMES)
+translation.z = max(drop_in, lift) ** 2 * DROP     # DROP = 3.5 cm</pre>
+                </div>
+              </div>
+            </details>
+
+            <div class="hand"><svg width="14" height="30" viewBox="0 0 14 30" aria-hidden="true"><path d="M7 1v24M2 20l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>this frame's bricks and studs, some still in the air</span></div>
+
+            <details class="step">
+              <summary>
+                <span class="st-title"><b>Cycles renders the frame</b><span class="file">every frame, about 1.1 s</span></span>
+                <span class="st-text">Path tracing on the RTX 5090 with OptiX: 64 samples, denoised, 1920 × 1080, AgX colour, f/5.6 depth of field and a shadow-catcher floor. Then it writes <code>frame_0470.png</code> and moves on. Frames already on disk are skipped, so a stopped render carries on where it left off.</span>
+                <span class="more"></span>
+              </summary>
+              <div class="st-detail">
+                <div class="ed">
+<pre class="code" data-lang="py">scene.render.engine = "CYCLES"
+scene.cycles.samples = 64
+scene.cycles.device = "GPU"                     # OptiX on the RTX 5090
+scene.cycles.denoiser = "OPTIX"
+scene.view_settings.view_transform = "AgX"
+cam.data.dof.focus_object = pivot               # f/5.6, focused on the head
+floor.is_shadow_catcher = True
+scene.render.filepath = os.path.join(a.out, "frame_")
+scene.render.use_overwrite = False              # re-running carries on where it stopped
+bpy.ops.render.render(animation=True)</pre>
+                </div>
+              </div>
+            </details>
+            <div class="loop-foot">↻ next frame · 1,193 frames × ≈1.1 s ≈ 22 minutes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cross"><span></span>
+        <div class="cross-body">
+          <svg width="16" height="44" viewBox="0 0 16 44" aria-hidden="true"><path d="M8 1v38M2 33l6 8 6-8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+          <div><span class="data"><strong>frame_0001.png … frame_1193.png</strong> · 2.3 GB</span>The frames have no words on them yet.</div>
+        </div>
+      </div>
+
+      <!-- Python -->
+      <div class="lane py">
+        <div class="lane-name"><strong>Python + PIL</strong><span><code>tools/caption_frames.py</code></span></div>
+        <div class="lane-body">
+          <details class="step">
+            <summary>
+              <span class="st-title"><b>Captions from lego.VideoPhase</b><span class="file">tools/caption_frames.py</span></span>
+              <span class="st-text">Opens each PNG, finds the phase its frame number falls in, and draws that phase's caption in a dark SSMS-style panel with keywords in blue, strings in salmon and comments in green. Each caption fades in and out over 10 frames.</span>
+              <span class="more"></span>
+            </summary>
+            <div class="st-detail">
+              <div class="ed">
+<pre class="code" data-lang="py">for start, end, caption in phases:
+    if start &lt;= n &lt;= end:
+        alpha = min(1.0, (n - start + 1) / FADE, (end - n + 1) / FADE)
+        d.rounded_rectangle(box, radius=pad // 2, fill=(30, 30, 30, round(215 * alpha)))
+        for kind, t in tokens(caption):                    # T-SQL syntax colours
+            d.text((x, y), t, font=mono, fill=COLOURS[kind] + (round(255 * alpha),))
+            x += mono.getlength(t)</pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="cross"><span></span>
+        <div class="cross-body">
+          <svg width="16" height="44" viewBox="0 0 16 44" aria-hidden="true"><path d="M8 1v38M2 33l6 8 6-8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+          <div><span class="data"><strong>captioned\frame_0001.png … frame_1193.png</strong> · 1.6 GB</span></div>
+        </div>
+      </div>
+
+      <!-- ffmpeg -->
+      <div class="lane ff">
+        <div class="lane-name"><strong>ffmpeg</strong><span>H.264 encoder</span></div>
+        <div class="lane-body">
+          <details class="step">
+            <summary>
+              <span class="st-title"><b>out/trevor_skull.mp4</b><span class="file">1920 × 1080 · 39.8 s · 13 MB</span></span>
+              <span class="st-text">Reads the numbered PNGs at 30 a second and encodes them. This is the first time the frames are a video.</span>
+              <span class="more"></span>
+            </summary>
+            <div class="st-detail">
+              <div class="ed">
+<pre class="code" data-lang="ps">&amp; ffmpeg -y -loglevel error -framerate 30 -i (Join-Path $captioned 'frame_%04d.png') `
+    -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow -movflags +faststart $mp4</pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="cross"><span></span>
+        <div class="cross-body">
+          <svg width="16" height="44" viewBox="0 0 16 44" aria-hidden="true"><path d="M8 1v38M2 33l6 8 6-8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+          <div><span class="data"><strong>lego.Brick JOIN lego.PartPrice</strong> · back in the database</span>That's the video done. Now the money. The same 8,669 rows make a shopping list.</div>
+        </div>
+      </div>
+
+      <!-- the shopping list -->
+      <div class="lane kit" id="kit">
+        <div class="lane-name"><strong>SQL Server 2025</strong><span>the shopping list, <code>sql/11_PartPrice.sql</code></span></div>
+        <div class="lane-body">
+          <div class="kit-card">
+            <div>
+              <h3>Build it for real</h3>
+              <p>This is the bit people asked about. I've priced every brick at LEGO's Pick a Brick shop in the UK, using the prices on 23 November 2026. It's one price per part. Where LEGO charges a range across colours (the 2 × 4 and 2 × 6), I've used the standard, higher price, because that's what Tan and Medium Nougat cost.</p>
+            </div>
+            <div class="tiles">
+              <div class="tile"><span class="lbl">Head</span><b>£481.58</b><span class="sub">4,149 bricks</span></div>
+              <div class="tile"><span class="lbl">Skull</span><b>£313.93</b><span class="sub">2,347 bricks</span></div>
+              <div class="tile"><span class="lbl">Brain</span><b>£213.96</b><span class="sub">2,173 bricks</span></div>
+              <div class="tile total"><span class="lbl">All three</span><b>£1,009.47</b><span class="sub">8,669 bricks · 11.6p each</span></div>
+            </div>
+
+            <details class="step">
+              <summary>
+                <span class="st-title"><b>lego.PartPrice + lego.KitPartsList</b><span class="file">sql/11_PartPrice.sql</span></span>
+                <span class="st-text">Eleven rows of prices and one join. The shopping list is a table-valued function with one row per part and colour, split by model.</span>
+                <span class="more"></span>
+              </summary>
+              <div class="st-detail">
+                <div class="ed">
+<pre class="code" data-lang="sql">SELECT Model = ISNULL(m.Name, N'All three'), Bricks = COUNT(*),
+       Studs = SUM(b.SizeX * b.SizeZ), CostGBP = SUM(pp.PriceGBP)
+FROM lego.Brick AS b
+JOIN lego.Model     AS m  ON m.ModelID = b.ModelID
+JOIN lego.PartPrice AS pp ON pp.PartID = b.PartID
+WHERE b.ModelID IN (2, 4, 6)
+GROUP BY ROLLUP (m.Name);</pre>
+                  <div class="rg-wrap"><table class="rg">
+                    <tr><th class="rn"></th><th>Model</th><th>Bricks</th><th>Studs</th><th>CostGBP</th></tr>
+                    <tr><td class="rn">1</td><td>Trevor brain in skull (2x life size)</td><td class="num">2173</td><td class="num">5658</td><td class="num">213.96</td></tr>
+                    <tr><td class="rn">2</td><td>Trevor head (2x life size)</td><td class="num">4149</td><td class="num">14544</td><td class="num">481.58</td></tr>
+                    <tr><td class="rn">3</td><td>Trevor skull (2x life size)</td><td class="num">2347</td><td class="num">10412</td><td class="num">313.93</td></tr>
+                    <tr><td class="rn">4</td><td>All three</td><td class="num">8669</td><td class="num">30614</td><td class="num">1009.47</td></tr>
+                  </table></div>
+<pre class="code" data-lang="sql">SELECT TOP (5) * FROM lego.KitPartsList(2, 4, 6) ORDER BY TotalGBP DESC;</pre>
+                  <div class="rg-wrap"><table class="rg">
+                    <tr><th class="rn"></th><th>PartID</th><th>Part</th><th>ColourID</th><th>Colour</th><th>Head</th><th>Skull</th><th>Brain</th><th>Quantity</th><th>PriceGBP</th><th>TotalGBP</th></tr>
+                    <tr><td class="rn">1</td><td class="num">3007</td><td>Brick 2 x 8</td><td class="num">15</td><td>White</td><td class="num">0</td><td class="num">154</td><td class="num">0</td><td class="num">154</td><td class="num">.35</td><td class="num">53.90</td></tr>
+                    <tr><td class="rn">2</td><td class="num">3003</td><td>Brick 2 x 2</td><td class="num">15</td><td>White</td><td class="num">3</td><td class="num">426</td><td class="num">0</td><td class="num">429</td><td class="num">.12</td><td class="num">51.48</td></tr>
+                    <tr><td class="rn">3</td><td class="num">3004</td><td>Brick 1 x 2</td><td class="num">15</td><td>White</td><td class="num">15</td><td class="num">430</td><td class="num">0</td><td class="num">445</td><td class="num">.10</td><td class="num">44.50</td></tr>
+                    <tr><td class="rn">4</td><td class="num">3001</td><td>Brick 2 x 4</td><td class="num">15</td><td>White</td><td class="num">0</td><td class="num">190</td><td class="num">0</td><td class="num">190</td><td class="num">.19</td><td class="num">36.10</td></tr>
+                    <tr><td class="rn">5</td><td class="num">3004</td><td>Brick 1 x 2</td><td class="num">71</td><td>Light Bluish Grey</td><td class="num">286</td><td class="num">68</td><td class="num">0</td><td class="num">354</td><td class="num">.10</td><td class="num">35.40</td></tr>
+                  </table></div>
+                </div>
+                <p>Per brick the skull is the dearest at 13.4p, against 11.6p for the head and 9.8p for the brain. It's nearly all one colour, so the merge can use long bricks, including 154 white 2 × 8s at 35p each. The head's colour changes chop it into cheap 1 × 1s and 1 × 2s.</p>
+              </div>
+            </details>
+
+            <div>
+              <h4>Where the money goes</h4>
+              <div class="scroll-x">
+                <table class="parts">
+                  <tr><th>Part</th><th></th><th class="r">Each</th><th class="r">Bricks</th><th class="r">Colours used</th><th class="r">On Pick a Brick</th><th>Total</th></tr>
+                  <tr><td><code>3004</code></td><td>Brick 1 × 2</td><td class="r">£0.10</td><td class="r">2,235</td><td class="r">16</td><td class="r">43</td><td><span class="share" style="width:100px"></span>£223.50</td></tr>
+                  <tr><td><code>3003</code></td><td>Brick 2 × 2</td><td class="r">£0.12</td><td class="r">1,404</td><td class="r">13</td><td class="r">39</td><td><span class="share" style="width:75px"></span>£168.48</td></tr>
+                  <tr><td><code>3005</code></td><td>Brick 1 × 1</td><td class="r">£0.06</td><td class="r">2,727</td><td class="r">15</td><td class="r">42</td><td><span class="share" style="width:73px"></span>£163.62</td></tr>
+                  <tr><td><code>3007</code></td><td>Brick 2 × 8</td><td class="r">£0.35</td><td class="r">356</td><td class="r">8</td><td class="r">13</td><td><span class="share" style="width:56px"></span>£124.60</td></tr>
+                  <tr><td><code>3001</code></td><td>Brick 2 × 4</td><td class="r">£0.19</td><td class="r">511</td><td class="r">12</td><td class="r">37</td><td><span class="share" style="width:43px"></span>£97.09</td></tr>
+                  <tr><td><code>3002</code></td><td>Brick 2 × 3</td><td class="r">£0.16</td><td class="r">597</td><td class="r">12</td><td class="r">20</td><td><span class="share" style="width:43px"></span>£95.52</td></tr>
+                  <tr><td><code>3622</code></td><td>Brick 1 × 3</td><td class="r">£0.12</td><td class="r">369</td><td class="r">14</td><td class="r">32</td><td><span class="share" style="width:20px"></span>£44.28</td></tr>
+                  <tr><td><code>2456</code></td><td>Brick 2 × 6</td><td class="r">£0.28</td><td class="r">150</td><td class="r">9</td><td class="r">28</td><td><span class="share" style="width:19px"></span>£42.00</td></tr>
+                  <tr><td><code>3010</code></td><td>Brick 1 × 4</td><td class="r">£0.13</td><td class="r">230</td><td class="r">12</td><td class="r">40</td><td><span class="share" style="width:13px"></span>£29.90</td></tr>
+                  <tr><td><code>3009</code></td><td>Brick 1 × 6</td><td class="r">£0.22</td><td class="r">56</td><td class="r">7</td><td class="r">30</td><td><span class="share" style="width:6px"></span>£12.32</td></tr>
+                  <tr><td><code>3008</code></td><td>Brick 1 × 8</td><td class="r">£0.24</td><td class="r">34</td><td class="r">7</td><td class="r">18</td><td><span class="share" style="width:4px"></span>£8.16</td></tr>
+                  <tr class="sum"><td></td><td>125 part and colour lines</td><td></td><td class="r">8,669</td><td></td><td></td><td>£1,009.47</td></tr>
+                </table>
+              </div>
+              <p class="src" style="margin-top:8px">"On Pick a Brick" is how many colours LEGO lists that part in. It doesn't stock every size in every colour: the 2 × 8 comes in only 13, so a real order would fill some lines from BrickLink, usually for a little more.</p>
+            </div>
+
+            <div>
+              <h4>Three ways to pay for 8,669 bricks</h4>
+              <div class="ways">
+                <div class="way here"><span class="lbl">Pick a Brick, exact parts</span><b>£1,009</b><span>11.6p a brick. The only one where you get 2,727 1 × 1s in the colours you asked for.</span></div>
+                <div class="way"><span class="lbl">At LEGO set prices</span><b>≈ £790</b><span>The median UK set in 2019 cost 9.1p a piece. But a set gives you its own pieces, not these ones.</span></div>
+                <div class="way"><span class="lbl">At brick-tub prices</span><b>≈ £289</b><span>Classic 10717, Extra Large Brick Box: 1,500 pieces for £49.99 (3.3p each). Random colours, and plenty of pieces that aren't bricks.</span></div>
+              </div>
+              <p class="src" style="margin-top:10px">Set prices: Brickset data for 14,752 sets from 1979 to 2019, in <code>sets-brickset.csv</code> from <a href="https://github.com/iechevarria/lego-price-analysis" target="_blank" rel="noopener">iechevarria/lego-price-analysis</a>. The median takes UK-priced sets of 100 pieces or more.</p>
+            </div>
+
+            <div class="export" id="exportBox">
+              <fieldset class="scope">
+                <legend class="lbl">Export</legend>
+                <label for="scopeAll"><input type="radio" name="scope" id="scopeAll" value="all" checked><span><strong>Head, skull and brain</strong><span class="sub">8,669 bricks · £1,009.47 · built together, layer by layer</span></span></label>
+                <label for="scopeHead"><input type="radio" name="scope" id="scopeHead" value="head"><span><strong>Head only</strong><span class="sub">4,149 bricks · £481.58 · the build you put in Studio</span></span></label>
+              </fieldset>
+              <div class="btns">
+                <button type="button" class="btn" id="dlKit" disabled>
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6.5 8 10.5l4-4M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                  Download the LDraw kit (.zip)</button>
+                <button type="button" class="btn secondary" id="dlCsv" disabled>Parts list only (.csv)</button>
+              </div>
+              <p id="exportStatus" role="status" aria-live="polite"></p>
+              <p class="src">The kit has the model as an <b>LDraw</b> file, the parts list as CSV and a README. LDraw is the open file format the LEGO CAD world runs on: one line per brick (colour, position, rotation, part), with a <code>0 STEP</code> after every layer so it reads as building instructions. BrickLink Studio, LeoCAD and LDView all open it, and Studio can turn it into a BrickLink wanted list. The CSV has the same columns as <code>lego.KitPartsList</code>, with LDraw part and colour numbers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== player -->
+  <section class="sec" id="watch" aria-labelledby="h-watch">
+    <div class="sec-head">
+      <div>
+        <h2 id="h-watch">Watch it with the SQL</h2>
+        <p>This is the video again, but running in your browser from the same script Blender read. Same rule for which bricks are showing, same 6-frame drop. Switch to <b>Blender render</b> for the real frames. Leave <b>Show the SQL</b> ticked and the panel keeps up with the frame: the step that scheduled whatever is moving, the query for what's on screen, and one brick worked through the Geometry Nodes.</p>
+      </div>
+      <label class="toggle"><input type="checkbox" id="showSql" checked> Show the SQL</label>
+    </div>
+
+    <div class="player sql-on" id="player">
+      <div class="stage-col">
+        <div class="stage" id="stage" tabindex="0" aria-label="The animation. Space plays or pauses, the arrow keys step a frame.">
+          <canvas id="gl"></canvas>
+          <video id="vid" src="trevor_skull_720.mp4" muted playsinline preload="auto" hidden></video>
+          <div class="cap" id="cap" hidden></div>
+          <div class="badge" id="badge">Browser replay · drag to look round · click a brick</div>
+          <div class="stage-msg" id="stageMsg">Loading 8,669 bricks…</div>
+        </div>
+        <div class="controls">
+          <div class="scrub">
+            <div class="phasebar" id="phasebar" aria-hidden="true"></div>
+            <input type="range" id="range" min="1" max="1193" value="470" step="1" aria-label="Frame">
+          </div>
+          <div class="ctl-row">
+            <button class="play" id="play" aria-label="Play">
+              <svg id="icoPlay" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5v13l11-6.5z" fill="currentColor"/></svg>
+              <svg id="icoPause" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" hidden><path d="M4 2.5h3.5v13H4zM10.5 2.5H14v13h-3.5z" fill="currentColor"/></svg>
+            </button>
+            <button class="icon" id="prev" aria-label="Previous frame">‹</button>
+            <button class="icon" id="next" aria-label="Next frame">›</button>
+            <div class="readout"><span>Frame <b id="rFrame">470</b> / 1,193 · <span id="rTime">15.6</span> s</span><span class="chip" id="rPhase"><i></i><span>brain</span></span></div>
+            <div class="seg" role="group" aria-label="What to show">
+              <button type="button" data-view="replay" aria-pressed="true">Browser replay</button>
+              <button type="button" data-view="render" aria-pressed="false">Blender render</button>
+            </div>
+            <label class="mini" id="dirWrap"><input type="checkbox" id="director" checked> Director's camera</label>
+            <select id="speed" aria-label="Speed">
+              <option value="0.25">¼ speed</option>
+              <option value="0.5">½ speed</option>
+              <option value="1" selected>1× speed</option>
+              <option value="2">2× speed</option>
+            </select>
+          </div>
+          <div class="meter" aria-label="Running cost at UK Pick a Brick prices">
+            <div><span class="lbl">On screen now</span><b id="mScreen">£0.00</b><span class="sub" id="mScreenN">0 bricks</span></div>
+            <div><span class="lbl">Bought so far</span><b id="mBought">£0.00</b><span class="sub" id="mBoughtN">0 of 8,669 bricks</span></div>
+            <div class="mbar"><span class="track"><i id="mBar"></i></span><span class="sub">of £1,009.47 at <a href="#kit">UK Pick a Brick prices</a>. Rewound bricks go back on, so they're only bought once.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="editor" id="editor" aria-label="The SQL and Blender logic for the frame on screen">
+        <div class="editor-in">
+          <div class="ed-tabs" role="tablist">
+            <button role="tab" id="tabSql" aria-selected="true" data-tab="sql">10_SkullVideo.sql</button>
+            <button role="tab" id="tabGn" aria-selected="false" data-tab="gn">render_video.py</button>
+            <span class="ed-frame" id="edFrame">frame 470</span>
+          </div>
+          <div class="ed-scroll" id="edScroll">
+            <div id="paneSql" role="tabpanel" aria-labelledby="tabSql"></div>
+            <div id="paneGn" role="tabpanel" aria-labelledby="tabGn" hidden></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="note-below">The browser replay draws plain boxes and studs with WebGL and uses Blender's camera keyframes, eased the same way. It shows what Geometry Nodes hands to Cycles before any path tracing happens. The <b>Blender render</b> view is the finished video, scaled to 720p, with the captions <code>caption_frames.py</code> drew.</p>
+  </section>
+
+  <!-- ===================================================================== lives -->
+  <section class="sec" id="lives" aria-labelledby="h-lives">
+    <div class="sec-head">
+      <div>
+        <h2 id="h-lives">One brick, four numbers</h2>
+        <p>Every row in <code>lego.VideoScript</code> has room for two lives on screen: T1 to T2, then T3 to T4. A NULL end means the brick stays to the end. I expected this to get complicated, but eight patterns cover all 8,669 bricks. Each bar below is one real brick from its group, drawn against the nine phases. Click a row to find that brick in the replay.</p>
+        <div class="rule">visible = (frame ≥ T1 AND frame &lt; T2) OR (frame ≥ T3 AND frame &lt; T4)</div>
+      </div>
+    </div>
+    <div class="lives" id="lifeChart">
+      <div class="life-axis"><span></span><div class="phasebar" id="lifeAxis"></div></div>
+    </div>
+  </section>
+
+  <section class="signoff">
+    <p>Hope you enjoyed the article. If you do build a head, yours or anybody else's, send me a picture.</p>
+    <p class="name">Trevor (@sqlartist)</p>
+  </section>
+
+  <footer class="site-foot">
+    <a class="author-card" href="https://sqlartist.github.io/about/">
+      <span class="avatar" aria-hidden="true">TD</span>
+      <div><p class="label">Written by</p><p class="name">Trevor Dwyer</p><p class="muted">Making SQL Server do things it was never meant to do, and writing about data, retro computing and life.</p></div>
+    </a>
+    <p class="credit">Made by Trevor Dwyer, with Claude. SQL Server 2025 wrote the script (<code>sql/10_SkullVideo.sql</code>) and Blender 5.1 rendered it (<code>tools/render_video.py</code>). PIL put the captions on and ffmpeg made the mp4 (<code>tools/caption_frames.py</code>, <code>video_skull.ps1</code>). The replay on this page reads the same 8,669 rows from <code>lego.VideoScript</code>.</p>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(() => {
+"use strict";
+/* ------------------------------------------------------------------ constants (from render_video.py) */
+const FPS = 30, LAST = 1193, NEVER = 1e7;
+const STUD = 0.008, LAYER = 0.0096, GAP = 0.00025, STUD_R = 0.0024, STUD_H = 0.0017, DROP = 0.035, DROP_FRAMES = 6;
+
+const PHASES = [
+  ["build", 1, 205, "EXEC lego.BuildBricks @Model = 'Trevor head';", "#D7BA8C"],
+  ["empty", 206, 277, "SELECT * FROM lego.Brain;   -- (0 rows affected)", "#969696"],
+  ["rewind", 278, 359, "-- rewind: ORDER BY Y DESC", "#AA7D55"],
+  ["brain", 360, 532, "EXEC lego.GrowBrain;   -- 2,173 bricks", "#F6A9BB"],
+  ["skull", 533, 678, "EXEC lego.GrowSkull;   -- 2,347 bricks of bone, teeth and eyes", "#F4F4F4"],
+  ["eyes", 679, 750, "-- the robot eyes are finally out of the drawer", "#5F3109"],
+  ["skin", 751, 938, "EXEC lego.BuildBricks @Model = 'Trevor head';   -- skin back on", "#CCA373"],
+  ["cutaway", 939, 1055, "-- cutaway: WHERE u > 0.5 AND w > 0.45 AND v > 0.55", "#D3359D"],
+  ["end", 1056, 1193, "-- 8,669 bricks. 0 overlaps. 1 brain (probably).", "#646464"],
+].map(([name, from, to, caption, color], i) => ({ seq: i + 1, name, from, to, caption, color }));
+const phaseAt = f => PHASES.find(p => f >= p.from && f <= p.to) || PHASES[PHASES.length - 1];
+
+const MODEL_NAME = { 2: "Trevor head (2x life size)", 4: "Trevor skull (2x life size)", 6: "Trevor brain in skull (2x life size)" };
+const COLOURS = { 0: ["Black", "1B2A34"], 5: ["Dark Pink", "D3359D"], 13: ["Pink", "F6A9BB"], 15: ["White", "F4F4F4"],
+  19: ["Tan", "D7BA8C"], 70: ["Reddish Brown", "5F3109"], 71: ["Light Bluish Grey", "969696"], 72: ["Dark Bluish Grey", "646464"],
+  77: ["Light Pink", "FECCCF"], 84: ["Medium Nougat", "AA7D55"], 92: ["Nougat", "BB805A"], 128: ["Dark Nougat", "AD6140"],
+  308: ["Dark Brown", "352100"], 335: ["Sand Red", "88605E"], 370: ["Medium Brown", "755945"], 371: ["Medium Tan", "CCA373"] };
+const PARTS = { 2456: "2 x 6", 3001: "2 x 4", 3002: "2 x 3", 3003: "2 x 2", 3004: "1 x 2", 3005: "1 x 1",
+  3007: "2 x 8", 3008: "1 x 8", 3009: "1 x 6", 3010: "1 x 4", 3622: "1 x 3" };
+/* lego.PartPrice: LEGO Pick a Brick UK, read 23 November 2026, in pence */
+const PRICE_P = { 3005: 6, 3004: 10, 3622: 12, 3010: 13, 3009: 22, 3008: 24, 3003: 12, 3002: 16, 3001: 19, 2456: 28, 3007: 35 };
+const gbp = p => "£" + (p / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const SHOTS = { start: [-40, 30, 2.05, .45], build: [-15, 30, 2.05, .45], empty: [-10, 44, 1.80, .50], rewind: [0, 28, 2.05, .40],
+  brain: [25, 22, 1.95, .48], skull: [8, 12, 1.75, .50], eyes: [0, 8, 1.70, .54], skin: [30, 22, 2.00, .45],
+  cutaway: [50, 26, 1.75, .55], end: [80, 22, 1.85, .50] };
+
+/* The step of lego.SkullVideoTimeline behind each phase, with its real numbers */
+const STEPS = {
+  build: { letter: "A", base: 1, rate: 18, moves: [[2, 0]], sql:
+`/* A. Build the head up to the stop layer */
+WITH A AS
+(   SELECT T1, n = ROW_NUMBER() OVER (ORDER BY Y, Angle) - 1
+    FROM #T WHERE ModelID = @HeadModelID
+              AND Y <= @Stop                   -- 53   )
+UPDATE A SET T1 = @f + n / @BuildRate;         -- 1 + n / 18` },
+  empty: { hold: true, sql:
+`/* A hold: nothing in the script changes for
+   @Hold * 2 = 72 frames. The camera looks down
+   into the empty head. */
+INSERT @Phase VALUES ('empty', @EndA + 1, @EndA + @Hold * 2,
+       N'SELECT * FROM lego.Brain;   -- (0 rows affected)');` },
+  rewind: { letter: "B", base: 277, rate: 50, leave: true, moves: [[2, 1]], sql:
+`/* B. Rewind the skin, all the way down to the neck */
+WITH B AS
+(   SELECT T2, n = ROW_NUMBER() OVER (ORDER BY Y DESC, Angle DESC) - 1
+    FROM #T WHERE ModelID = @HeadModelID
+              AND Y > @Back AND Y <= @Stop     -- 12 < Y <= 53   )
+UPDATE B SET T2 = @EndA + @Hold * 2 + n / @RewindRate;
+                                               -- 277 + n / 50` },
+  brain: { letter: "C", base: 359, rate: 14, moves: [[6, 0]], sql:
+`/* C. The brain, up the spinal cord */
+DECLARE @StartC int = @EndB + @Hold / 2;       -- 341 + 18 = 359
+WITH C AS
+(   SELECT T1, n = ROW_NUMBER() OVER (ORDER BY Y, Angle) - 1
+    FROM #T WHERE ModelID = @BrainModelID   )
+UPDATE C SET T1 = @StartC + n / @BrainRate;    -- 359 + n / 14` },
+  skull: { letter: "D", base: 532, rate: 16, moves: [[4, 0]], sql:
+`/* D. The skull: vertebrae, jaw, teeth, eyes, cranium */
+DECLARE @StartD int = @EndC + @Hold / 2;       -- 514 + 18 = 532
+WITH D AS
+(   SELECT T1, n = ROW_NUMBER() OVER (ORDER BY Y, Angle) - 1
+    FROM #T WHERE ModelID = @SkullModelID   )
+UPDATE D SET T1 = @StartD + n / @SkullRate;    -- 532 + n / 16` },
+  eyes: { hold: true, sql:
+`/* A hold: nothing moves for @Hold * 2 = 72 frames
+   while the camera pushes in. The eyes were coloured
+   by lego.GrowSkull in 09_Skull.sql: */
+UPDATE Front
+SET ColourID = IIF(X = EyeX AND Y = @EyeY, 0, 70)
+                   -- Black pupil, Reddish Brown iris
+WHERE Z >= FrontZ AND ABS(X - EyeX) <= 1
+                  AND ABS(Y - @EyeY) <= 1;` },
+  skin: { letter: "E", base: 750, rate: 24, moves: [[2, 2]], sql:
+`/* E. Skin back on. Bricks above the stop layer
+   only ever get this one life */
+DECLARE @StartE int = @EndD + @Hold * 2;       -- 678 + 72 = 750
+WITH E AS
+(   SELECT T3, n = ROW_NUMBER() OVER (ORDER BY Y, Angle) - 1
+    FROM #T WHERE ModelID = @HeadModelID AND Y > @Back   )
+UPDATE E SET T3 = @StartE + n / @SkinRate;     -- 750 + n / 24
+UPDATE #T SET T1 = NULL, T2 = NULL
+WHERE ModelID = @HeadModelID AND Y > @Stop;` },
+  cutaway: { letter: "F", base: 938, rate: 8, leave: true, moves: [[2, 3], [4, 1]], sql:
+`/* F. The cutaway: the skin in the corner first,
+   then the bone under it */
+WITH F AS
+(   SELECT BrickID, ModelID, T2, T4,
+           n = ROW_NUMBER() OVER (ORDER BY IIF(ModelID = @HeadModelID, 0, 1),
+                                           Y DESC, Angle) - 1
+    FROM #T WHERE InCut = 1
+              AND ModelID IN (@HeadModelID, @SkullModelID)   )
+UPDATE F
+SET T4 = IIF(ModelID = @HeadModelID,  @StartF + n / @CutRate, T4),
+    T2 = IIF(ModelID = @SkullModelID, @StartF + n / @CutRate, T2);
+                                               -- 938 + n / 8` },
+  end: { hold: true, sql:
+`/* A hold on the finished cutaway until
+   @EndF + @Outro = 1,043 + 150 = 1,193 */
+INSERT @Phase
+SELECT 'end', @EndF + 13, @EndF + @Outro,
+       CONCAT(N'-- ', FORMAT(COUNT(*), 'N0'),
+              N' bricks. 0 overlaps. 1 brain (probably).')
+FROM #T;` },
+};
+const TNAME = ["T1", "T2", "T3", "T4"];
+
+/* ------------------------------------------------------------------ helpers */
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("en-GB");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const sp = (cls, t) => `<span class="${cls}">${esc(t)}</span>`;
+const lum = hex => { const v = parseInt(hex.replace("#", ""), 16); return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) / 255; };
+
+const SQL_KW = new Set("SELECT FROM WHERE AND OR NOT IN IS NULL AS ON JOIN WITH UPDATE SET INSERT INTO VALUES DECLARE INT EXEC ORDER BY DESC ASC GROUP OVER CASE WHEN THEN ELSE END TOP CROSS APPLY PARTITION".split(" "));
+const SQL_FN = new Set("ROW_NUMBER COUNT SUM MIN MAX ISNULL COALESCE IIF ATN2 SQUARE ABS ROUND FORMAT CONCAT".split(" "));
+const PY_KW = new Set("def for in if else elif return import from and or not True False None as with while lambda".split(" "));
+function hl(src, lang) {
+  let re;
+  if (lang === "sql") re = /(--[^\n]*|\/\*[\s\S]*?\*\/)|(N?'(?:[^'\n]|'')*')|(\b\d+(?:,\d{3})*(?:\.\d+)?(?:e\d+)?\b)|([A-Za-z_@#][\w@#$]*)/g;
+  else if (lang === "py") re = /(#[^\n]*)|("""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b)|([A-Za-z_]\w*)/g;
+  else if (lang === "ps") re = /(#[^\n]*)|("[^"]*"|'[^']*')|(\b\d+\b)|(\$\w+|(?<![\w])-[A-Za-z][\w]*|[A-Za-z_][\w-]*)/g;
+  else return esc(src);
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index)); last = re.lastIndex;
+    const t = m[0];
+    if (m[1]) out += sp("c", t);
+    else if (m[2]) out += sp("s", t);
+    else if (m[3]) out += sp("n", t);
+    else if (lang === "sql") out += SQL_KW.has(t.toUpperCase()) ? sp("k", t) : SQL_FN.has(t.toUpperCase()) ? sp("f", t) : t[0] === "@" ? sp("v", t) : esc(t);
+    else if (lang === "py") out += PY_KW.has(t) ? sp("k", t) : src[re.lastIndex] === "(" ? sp("f", t) : esc(t);
+    else out += t[0] === "$" ? sp("v", t) : t[0] === "-" ? sp("d", t) : esc(t);
+  }
+  return out + esc(src.slice(last));
+}
+document.querySelectorAll("pre.code").forEach(p => { p.innerHTML = hl(p.textContent, p.dataset.lang); });
+
+function phaseBar(el, labels) {
+  el.innerHTML = PHASES.map(p => {
+    const w = (p.to - p.from + 1) / LAST;
+    const ink = lum(p.color) > .55 ? "#1b1d21" : "#ffffff";
+    return `<span style="flex:${w} 1 0;background:${p.color};color:${ink}" title="${p.name}: frames ${p.from}–${p.to}">${labels ? p.name : ""}</span>`;
+  }).join("");
+}
+phaseBar($("phasebar"), true);
+phaseBar($("lifeAxis"), true);
+
+/* VideoPhase grid in the pipeline card */
+$("vpGrid").innerHTML = `<table class="rg"><tr><th class="rn"></th><th>Seq</th><th>Phase</th><th>FromFrame</th><th>ToFrame</th><th>Caption</th></tr>` +
+  PHASES.map(p => `<tr><td class="rn">${p.seq}</td><td class="num">${p.seq}</td><td>${p.name}</td><td class="num">${p.from}</td><td class="num">${p.to}</td><td>${esc(p.caption)}</td></tr>`).join("") + `</table>`;
+
+/* ------------------------------------------------------------------ the Geometry Nodes diagram */
+(function drawNodes() {
+  const H = 20, R = 16, PAD = 4;
+  const SOCK = { geo: "#00d6a3", float: "#a1a1a1", bool: "#cca6d6", vec: "#6363c7" };
+  const HEAD = { input: "#83314a", geo: "#1d725e", util: "#246283", group: "#454545" };
+  const N = {
+    gi: { x: 10, y: 10, w: 120, h: "group", t: "Group Input", rows: [{ out: ["Geometry", "geo"] }] },
+    st: { x: 10, y: 64, w: 120, h: "input", t: "Scene Time", rows: [{ out: ["Frame", "float"] }] },
+    a1: { x: 10, y: 122, w: 120, h: "input", t: "Named Attribute", rows: [{ out: ["Attribute", "float"] }, { field: '"t1"' }] },
+    a2: { x: 10, y: 192, w: 120, h: "input", t: "Named Attribute", rows: [{ out: ["Attribute", "float"] }, { field: '"t2"' }] },
+    a3: { x: 10, y: 262, w: 120, h: "input", t: "Named Attribute", rows: [{ out: ["Attribute", "float"] }, { field: '"t3"' }] },
+    a4: { x: 10, y: 332, w: 120, h: "input", t: "Named Attribute", rows: [{ out: ["Attribute", "float"] }, { field: '"t4"' }] },
+    c1: { x: 180, y: 116, w: 118, h: "util", t: "Compare  ≥", rows: [{ in: ["A", "float"], out: ["Result", "bool"] }, { in: ["B", "float"] }] },
+    c2: { x: 180, y: 186, w: 118, h: "util", t: "Compare  <", rows: [{ in: ["A", "float"], out: ["Result", "bool"] }, { in: ["B", "float"] }] },
+    c3: { x: 180, y: 256, w: 118, h: "util", t: "Compare  ≥", rows: [{ in: ["A", "float"], out: ["Result", "bool"] }, { in: ["B", "float"] }] },
+    c4: { x: 180, y: 326, w: 118, h: "util", t: "Compare  <", rows: [{ in: ["A", "float"], out: ["Result", "bool"] }, { in: ["B", "float"] }] },
+    and1: { x: 340, y: 150, w: 96, h: "util", t: "And", rows: [{ in: ["", "bool"], out: ["Boolean", "bool"] }, { in: ["", "bool"] }] },
+    and2: { x: 340, y: 292, w: 96, h: "util", t: "And", rows: [{ in: ["", "bool"], out: ["Boolean", "bool"] }, { in: ["", "bool"] }] },
+    or: { x: 474, y: 222, w: 96, h: "util", t: "Or", rows: [{ in: ["", "bool"], out: ["Boolean", "bool"] }, { in: ["", "bool"] }] },
+    oi: { x: 460, y: 14, w: 130, h: "input", t: "Object Info", rows: [{ out: ["Geometry", "geo"] }, { field: "BrickBase" }] },
+    as: { x: 460, y: 92, w: 130, h: "input", t: "Named Attribute", rows: [{ out: ["Attribute", "vec"] }, { field: '"size"' }] },
+    iop: { x: 640, y: 30, w: 156, h: "geo", t: "Instance on Points", rows: [{ out: ["Instances", "geo"] }, { in: ["Points", "geo"] }, { in: ["Selection", "bool"] }, { in: ["Instance", "geo"] }, { in: ["Scale", "vec"] }] },
+    drop: { x: 640, y: 222, w: 186, h: "util", t: "Math ×7 + Combine XYZ", rows: [{ out: ["Vector", "vec"] }, { field: "r = max(drop_in, lift)" }, { field: "z = r² × 3.5 cm" }, { in: ["Frame", "float"] }, { in: ["t1 … t4", "float"] }] },
+    ti: { x: 860, y: 96, w: 150, h: "geo", t: "Translate Instances", rows: [{ out: ["Instances", "geo"] }, { in: ["Instances", "geo"] }, { in: ["Translation", "vec"] }] },
+    go: { x: 1040, y: 96, w: 100, h: "group", t: "Group Output", rows: [{ in: ["Geometry", "geo"] }] },
+  };
+  const sock = {};
+  let nodes = "", edges = "";
+  for (const [id, n] of Object.entries(N)) {
+    const hgt = H + PAD + n.rows.length * R + PAD;
+    nodes += `<g><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${hgt}" rx="6" fill="#303030" stroke="#141414"/>` +
+      `<path d="M${n.x} ${n.y + H}V${n.y + 6}a6 6 0 0 1 6-6h${n.w - 12}a6 6 0 0 1 6 6V${n.y + H}z" fill="${HEAD[n.h]}"/>` +
+      `<text x="${n.x + 8}" y="${n.y + 14}" fill="#ececec" font-size="11" font-weight="600">${esc(n.t)}</text>`;
+    n.rows.forEach((r, k) => {
+      const cy = n.y + H + PAD + k * R + R / 2;
+      if (r.field) nodes += `<rect x="${n.x + 7}" y="${cy - 7}" width="${n.w - 14}" height="14" rx="3" fill="#545454"/><text x="${n.x + n.w / 2}" y="${cy + 4}" fill="#f0f0f0" font-size="10" text-anchor="middle">${esc(r.field)}</text>`;
+      if (r.in) { nodes += `<circle cx="${n.x}" cy="${cy}" r="4.2" fill="${SOCK[r.in[1]]}" stroke="#111"/><text x="${n.x + 9}" y="${cy + 3.5}" fill="#d0d0d0" font-size="10">${esc(r.in[0])}</text>`; sock[`${id}.in${k}`] = [n.x, cy, r.in[1]]; }
+      if (r.out) { nodes += `<circle cx="${n.x + n.w}" cy="${cy}" r="4.2" fill="${SOCK[r.out[1]]}" stroke="#111"/><text x="${n.x + n.w - 9}" y="${cy + 3.5}" fill="#d0d0d0" font-size="10" text-anchor="end">${esc(r.out[0])}</text>`; sock[`${id}.out${k}`] = [n.x + n.w, cy, r.out[1]]; }
+    });
+    nodes += `</g>`;
+  }
+  const link = (a, b, label) => {
+    const [x1, y1, t] = sock[a], [x2, y2] = sock[b], dx = Math.max(30, (x2 - x1) / 2);
+    edges += `<path d="M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}" fill="none" stroke="${SOCK[t]}" stroke-width="2" opacity=".9"/>`;
+    if (label) edges += `<text x="${(x1 + x2) / 2 + 4}" y="${(y1 + y2) / 2 - 8}" fill="${SOCK[t]}" font-size="11" font-weight="600">${label}</text>`;
+  };
+  link("gi.out0", "iop.in1");
+  ["c1", "c2", "c3", "c4"].forEach(c => link("st.out0", `${c}.in0`));
+  link("st.out0", "drop.in3");
+  link("a1.out0", "c1.in1"); link("a2.out0", "c2.in1"); link("a3.out0", "c3.in1"); link("a4.out0", "c4.in1");
+  link("c1.out0", "and1.in0"); link("c2.out0", "and1.in1"); link("c3.out0", "and2.in0"); link("c4.out0", "and2.in1");
+  link("and1.out0", "or.in0"); link("and2.out0", "or.in1");
+  link("or.out0", "iop.in2", "visible");
+  link("oi.out0", "iop.in3"); link("as.out0", "iop.in4");
+  link("iop.out0", "ti.in1"); link("drop.out0", "ti.in2"); link("ti.out0", "go.in0");
+  $("gnGraph").innerHTML = `<svg viewBox="0 0 1150 400" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, sans-serif">` +
+    `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2c2c2c"/></pattern></defs>` +
+    `<rect width="1150" height="400" fill="#1d1d1d"/><rect width="1150" height="400" fill="url(#dots)"/>${edges}${nodes}</svg>`;
+})();
+
+/* ------------------------------------------------------------------ state */
+const state = { f: 470, fc: 470, playing: false, speed: 1, view: "replay", director: true, sql: true, tab: "sql", pinned: -1,
+  free: { yaw: 25, elev: 22, dist: 1.95 }, ready: false };
+let D = null;            // the data, as typed arrays
+let G = null;            // three.js objects
+
+/* ------------------------------------------------------------------ camera: SHOTS keyed at the end of each phase */
+const KEYS = [[1, SHOTS.start], ...PHASES.map(p => [p.to, SHOTS[p.name] || SHOTS.end])];
+function shotAt(f) {
+  // cubic Hermite through the keys, flat at the ends and at turning points, like Blender's auto-clamped Bezier
+  f = Math.max(1, Math.min(LAST, f));
+  let k = 0; while (k < KEYS.length - 2 && f > KEYS[k + 1][0]) k++;
+  const [f0, a] = KEYS[k], [f1, b] = KEYS[k + 1], h = f1 - f0, s = (f - f0) / h;
+  const slope = (i, c) => {
+    if (i <= 0 || i >= KEYS.length - 1) return 0;
+    const p = KEYS[i - 1], q = KEYS[i], r = KEYS[i + 1];
+    if ((q[1][c] - p[1][c]) * (r[1][c] - q[1][c]) <= 0) return 0;
+    return (r[1][c] - p[1][c]) / (r[0] - p[0]);
+  };
+  const h00 = 2 * s ** 3 - 3 * s ** 2 + 1, h10 = s ** 3 - 2 * s ** 2 + s, h01 = -2 * s ** 3 + 3 * s ** 2, h11 = s ** 3 - s ** 2;
+  return [0, 1, 2, 3].map(c => h00 * a[c] + h10 * h * slope(k, c) + h01 * b[c] + h11 * h * slope(k + 1, c));
+}
+
+/* ------------------------------------------------------------------ evaluate one frame, exactly as the node tree does */
+let vis, up, counts = {}, costs = {}, air = [];
+function evaluate(f) {
+  const { N, T1, T2, T3, T4, M, PP } = D;
+  counts = { 2: 0, 4: 0, 6: 0 }; costs = { 2: 0, 4: 0, 6: 0 }; air = [];
+  for (let i = 0; i < N; i++) {
+    const t1 = T1[i], t2 = T2[i], t3 = T3[i], t4 = T4[i];
+    const second = f >= t3 ? 1 : 0;
+    const v = (f >= t1 && f < t2) || (second === 1 && f < t4);
+    if (!v) { vis[i] = 0; up[i] = 0; continue; }
+    vis[i] = 1; counts[M[i]]++; costs[M[i]] += PP[i];
+    const appear = t1 + (t3 - t1) * second, leave = t2 + (t4 - t2) * second;
+    const d = clamp01((appear + DROP_FRAMES - f) / DROP_FRAMES), l = clamp01((f - (leave - DROP_FRAMES)) / DROP_FRAMES);
+    const r = d > l ? d : l;
+    up[i] = r * r * DROP;
+    if (r > 0) air.push({ i, dir: d >= l ? "drop" : "lift", start: d >= l ? appear : leave - DROP_FRAMES, k: d >= l ? (second ? 2 : 0) : (second ? 3 : 1) });
+  }
+  air.sort((a, b) => b.start - a.start || b.i - a.i);
+}
+const spotlight = () => state.pinned >= 0 ? state.pinned : air.length ? air[0].i : D.lastEvent[state.f];
+
+/* ------------------------------------------------------------------ three.js replay */
+function initThree() {
+  if (!window.THREE) return false;
+  const T = THREE, canvas = $("gl");
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return false; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene();
+  scene.background = new T.Color(0xefeff0);
+  const camera = new T.PerspectiveCamera(20.9, 16 / 9, 0.05, 30);
+  scene.add(new T.HemisphereLight(0xffffff, 0xbdbec4, 0.62));
+  const key = new T.DirectionalLight(0xffffff, 0.78);
+  key.position.set(-1.6, 2.4, 2.0);
+  key.target.position.set(0, D.top * 0.5, 0);
+  key.castShadow = true;
+  Object.assign(key.shadow.camera, { left: -.5, right: .5, top: .5, bottom: -.5, near: .5, far: 6 });
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.bias = -0.0004; key.shadow.normalBias = 0.0015;
+  const rim = new T.DirectionalLight(0xffffff, 0.32);
+  rim.position.set(1.8, 1.6, -1.6); rim.target.position.set(0, D.top * 0.5, 0);
+  scene.add(key, key.target, rim, rim.target);
+  const floor = new T.Mesh(new T.PlaneGeometry(8, 8), new T.ShadowMaterial({ opacity: 0.17 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  const mat = new T.MeshStandardMaterial({ roughness: 0.34, metalness: 0 });
+  const bricks = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mat, D.N);
+  const studs = new T.InstancedMesh(new T.CylinderGeometry(STUD_R, STUD_R, STUD_H, 12), mat, D.S);
+  for (const m of [bricks, studs]) { m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.frustumCulled = false; m.receiveShadow = true; }
+  bricks.castShadow = true;
+  const c = new T.Color();
+  for (let i = 0; i < D.N; i++) bricks.setColorAt(i, c.set("#" + D.hex[i]).convertSRGBToLinear());
+  for (let k = 0; k < D.S; k++) studs.setColorAt(k, c.set("#" + D.hex[D.SB[k]]).convertSRGBToLinear());
+  scene.add(bricks, studs);
+  const outline = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)),
+    new T.LineBasicMaterial({ color: 0xc91a09, depthTest: false, transparent: true }));
+  outline.renderOrder = 10; scene.add(outline);
+  G = { T, renderer, scene, camera, bricks, studs, outline, dirty: true, raycaster: new T.Raycaster() };
+  new ResizeObserver(resize).observe($("stage"));
+  resize();
+  return true;
+}
+function resize() {
+  const st = $("stage"), w = st.clientWidth, h = st.clientHeight;
+  if (G && w && h) {
+    G.renderer.setSize(w, h, false);
+    G.camera.aspect = w / h;
+    G.camera.fov = 2 * Math.atan((18 / 55) / Math.max(1, w / h)) * 180 / Math.PI;   // 55 mm lens, 36 mm sensor
+    G.camera.updateProjectionMatrix();
+    G.dirty = true;
+  }
+  const cap = $("cap");
+  cap.style.fontSize = (h * 0.034) + "px";
+  cap.style.padding = (h * 0.018) + "px";
+  cap.style.margin = `0 0 ${h * 0.045}px ${h * 0.045}px`;
+}
+function writeMatrices() {
+  const { N, S, BX, BY, BZ, W, Dp, SX3, SY3, SZ3, SB } = D;
+  const a = G.bricks.instanceMatrix.array, b = G.studs.instanceMatrix.array, H = LAYER - GAP;
+  for (let i = 0, o = 0; i < N; i++, o += 16) {
+    if (vis[i]) { a[o] = W[i]; a[o + 5] = H; a[o + 10] = Dp[i]; a[o + 12] = BX[i]; a[o + 13] = BY[i] + up[i]; a[o + 14] = BZ[i]; }
+    else { a[o] = 0; a[o + 5] = 0; a[o + 10] = 0; a[o + 12] = 0; a[o + 13] = -50; a[o + 14] = 0; }
+    a[o + 15] = 1;
+  }
+  for (let k = 0, o = 0; k < S; k++, o += 16) {
+    const i = SB[k];
+    if (vis[i]) { b[o] = 1; b[o + 5] = 1; b[o + 10] = 1; b[o + 12] = SX3[k]; b[o + 13] = SY3[k] + up[i]; b[o + 14] = SZ3[k]; }
+    else { b[o] = 0; b[o + 5] = 0; b[o + 10] = 0; b[o + 12] = 0; b[o + 13] = -50; b[o + 14] = 0; }
+    b[o + 15] = 1;
+  }
+  G.bricks.instanceMatrix.needsUpdate = true;
+  G.studs.instanceMatrix.needsUpdate = true;
+  const s = spotlight();
+  if (s != null && s >= 0) {
+    G.outline.visible = true;
+    G.outline.position.set(D.BX[s], D.BY[s] + up[s], D.BZ[s]);
+    G.outline.scale.set(D.W[s] * 1.06, (LAYER - GAP) * 1.1, D.Dp[s] * 1.06);
+    G.outline.material.opacity = vis[s] ? 1 : 0.35;
+  } else G.outline.visible = false;
+  G.dirty = true;
+}
+function placeCamera() {
+  let yaw, elev, dist, look;
+  if (state.director) [yaw, elev, dist, look] = shotAt(state.fc);
+  else ({ yaw, elev, dist } = state.free), look = 0.45;
+  const r = Math.PI / 180, py = D.top * look;
+  G.camera.position.set(dist * Math.cos(elev * r) * Math.sin(yaw * r), py + dist * Math.sin(elev * r), dist * Math.cos(elev * r) * Math.cos(yaw * r));
+  G.camera.lookAt(0, py, 0);
+}
+
+/* ------------------------------------------------------------------ the editor panel */
+const note = (t, cls) => `<p class="note ${cls || ""}">${esc(t)}</p>`;
+const codeBlock = (t, lang) => `<pre>${hl(t, lang)}</pre>`;
+const gap = () => `<div class="gap"></div>`;
+const tv = v => v >= NEVER ? `<td class="num null">NULL</td>` : `<td class="num">${v}</td>`;
+
+function stepNote(ph, st, f) {
+  if (st.hold) {
+    const left = `${ph.to - f} frame${ph.to - f === 1 ? "" : "s"} to go.`;
+    if (air.length) return `-- frame ${f}: a hold, but ${air.length} brick${air.length === 1 ? " is" : "s are"} still moving. Blender finishes a drop ${DROP_FRAMES} frames after its T and starts a lift ${DROP_FRAMES} frames before. ${left}`;
+    return `-- frame ${f}: a hold. No brick has a T1–T4 in this stretch, so nothing moves and the camera does the work. ${left}`;
+  }
+  const ev = D.events[f].filter(e => st.moves.some(([m, k]) => D.M[e.i] === m && e.k === k));
+  if (ev.length) {
+    const nlo = (f - st.base) * st.rate, nhi = nlo + ev.length - 1;
+    const ys = [...new Set(ev.map(e => D.Y[e.i]))].sort((a, b) => a - b);
+    const yTxt = ys.length === 1 ? `layer Y = ${ys[0]}` : `layers Y = ${ys[0]}–${ys[ys.length - 1]}`;
+    const cols = [...new Set(ev.map(e => TNAME[e.k]))].join(" and ");
+    if (st.leave) return `-- frame ${f}: n = ${fmt(nlo)} … ${fmt(nhi)} have ${cols} = ${f}, so these ${ev.length} bricks (${yTxt}) are gone from this frame on. They started lifting out at frame ${f - DROP_FRAMES}.`;
+    return `-- frame ${f}: n = ${fmt(nlo)} … ${fmt(nhi)} get ${cols} = ${f}. That's ${ev.length} brick${ev.length === 1 ? "" : "s"} on ${yTxt}, dropping in over the next ${DROP_FRAMES} frames.`;
+  }
+  const r = D.stepRange[ph.name];
+  if (f < r[0]) return `-- frame ${f}: this step's first bricks are due at frame ${r[0]}.`;
+  return `-- frame ${f}: n / ${st.rate} ran out at frame ${r[1]}. Holding until frame ${ph.to}.`;
+}
+
+function paneSql(f) {
+  const ph = phaseAt(f), st = STEPS[ph.name];
+  let h = note(`-- Phase ${ph.seq} of 9: ${ph.name} · frame ${fmt(f)} of 1,193 · ${((f - 1) / FPS).toFixed(1)} s`, "dim");
+  h += note(st.hold ? `-- lego.SkullVideoTimeline schedules a hold here:` : `-- What moves now was scheduled by lego.SkullVideoTimeline, step ${st.letter}:`, "dim");
+  h += codeBlock(st.sql, "sql") + note(stepNote(ph, st, f), "hot") + gap();
+  h += note(`-- Which bricks are on screen, and what are they worth? The same rule Blender uses:`, "dim");
+  h += codeBlock(
+`DECLARE @Frame int = ${f};
+SELECT Model = m.Name, Visible = COUNT(*), CostGBP = SUM(pp.PriceGBP)
+FROM lego.VideoScript AS s
+JOIN lego.Brick     AS b  ON b.BrickID = s.BrickID
+JOIN lego.Model     AS m  ON m.ModelID = b.ModelID
+JOIN lego.PartPrice AS pp ON pp.PartID = b.PartID
+WHERE (@Frame >= s.T1 AND @Frame < ISNULL(s.T2, 1e7))
+   OR (@Frame >= s.T3 AND @Frame < ISNULL(s.T4, 1e7))
+GROUP BY m.Name;`, "sql");
+  const rows = [2, 4, 6].filter(m => counts[m] > 0);
+  h += `<div class="rg-wrap"><table class="rg"><tr><th class="rn"></th><th>Model</th><th>Visible</th><th>CostGBP</th></tr>` +
+    rows.map((m, k) => `<tr><td class="rn">${k + 1}</td><td>${MODEL_NAME[m]}</td><td class="num">${counts[m]}</td><td class="num">${(costs[m] / 100).toFixed(2)}</td></tr>`).join("") + `</table></div>`;
+  h += `<div class="msg">(${rows.length} row${rows.length === 1 ? "" : "s"} affected)</div>`;
+  return h;
+}
+
+function gnText(i, f) {
+  const T = [D.T1[i], D.T2[i], D.T3[i], D.T4[i]], s = v => v >= NEVER ? "NEVER" : String(v), py = b => b ? "True" : "False";
+  const second = f >= T[2], a = f >= T[0], b = f < T[1], d = f < T[3], v = (a && b) || (second && d);
+  const appear = T[0] + (T[2] - T[0]) * (second ? 1 : 0), leave = T[1] + (T[3] - T[1]) * (second ? 1 : 0);
+  const dropIn = clamp01((appear + DROP_FRAMES - f) / DROP_FRAMES), lift = clamp01((f - (leave - DROP_FRAMES)) / DROP_FRAMES);
+  const r = Math.max(dropIn, lift);
+  const lines = [
+    `frame   = ${f}                                # Scene Time`,
+    `t1, t2, t3, t4 = ${s(T[0])}, ${s(T[1])}, ${s(T[2])}, ${s(T[3])}`,
+    `second  = frame >= t3                        # ${py(second)}`,
+    `visible = (frame >= t1 and frame < t2) or (second and frame < t4)`,
+    `        = (${py(a)} and ${py(b)}) or (${py(second)} and ${py(d)})   # ${py(v)}`,
+  ];
+  if (!v) lines.push(`# not visible: Instance on Points skips this point`);
+  else lines.push(
+    `appear  = t1 + (t3 - t1) * second            # ${s(appear)}`,
+    `drop_in = clamp((appear + 6 - frame) / 6)    # ${dropIn.toFixed(2)}`,
+    `leave   = t2 + (t4 - t2) * second            # ${s(leave)}`,
+    `lift    = clamp((frame - (leave - 6)) / 6)   # ${lift.toFixed(2)}`,
+    `z      += max(drop_in, lift) ** 2 * 0.035    # +${(r * r * 35).toFixed(1)} mm`);
+  return lines.join("\n");
+}
+
+function paneGn(f) {
+  let h = note(`# render_video.py · the Geometry Nodes tree at Scene Time frame ${f}`, "dim");
+  h += note(`# Every point runs the same nodes. ${air.length ? `${air.length} brick${air.length === 1 ? " is" : "s are"} in the air this frame:` : "No brick is in the air this frame."}`, "dim");
+  if (air.length) {
+    h += `<div class="rg-wrap"><table class="rg"><tr><th class="rn"></th><th>BrickID</th><th>Part</th><th>Colour</th><th>Y</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>mm</th></tr>` +
+      air.slice(0, 6).map((e, n) => {
+        const i = e.i, c = COLOURS[D.C[i]] || ["?", D.hex[i]];
+        const cells = [D.T1[i], D.T2[i], D.T3[i], D.T4[i]].map((t, k) => k === e.k ? tv(t).replace('class="num', 'class="num act') : tv(t)).join("");
+        return `<tr data-i="${i}" title="Click to follow this brick"><td class="rn">${n + 1}</td><td class="num">${D.ID[i]}</td><td title="Brick ${PARTS[D.P[i]] || ""}">${D.P[i]}</td>` +
+          `<td><span class="sw" style="background:#${c[1]}"></span>${esc(c[0])}</td><td class="num">${D.Y[i]}</td>${cells}<td class="num" title="${e.dir === "drop" ? "dropping in" : "lifting out"}">${e.dir === "drop" ? "↓" : "↑"}${(up[i] * 1000).toFixed(1)}</td></tr>`;
+      }).join("") + `</table></div>`;
+    if (air.length > 6) h += `<div class="msg">… and ${air.length - 6} more</div>`;
+  }
+  h += gap();
+  const i = spotlight();
+  if (i != null && i >= 0) {
+    const c = COLOURS[D.C[i]] || ["?"];
+    h += note(state.pinned >= 0
+      ? `# Pinned: brick ${D.ID[i]}, a ${c[0]} ${PARTS[D.P[i]] || ""} in the ${{ 2: "head", 4: "skull", 6: "brain" }[D.M[i]]}. Click empty space in the replay to let go.`
+      : `# The brick that moved most recently: ${D.ID[i]}, a ${c[0]} ${PARTS[D.P[i]] || ""} in the ${{ 2: "head", 4: "skull", 6: "brain" }[D.M[i]]}. Click any brick in the replay to follow it instead.`, "dim");
+    h += codeBlock(gnText(i, f), "py");
+  }
+  h += gap();
+  if (state.director) {
+    const [yaw, elev, dist, look] = shotAt(state.fc), ph = phaseAt(f);
+    h += note(`# The camera: SHOTS["${ph.name}"] = (${SHOTS[ph.name].join(", ")}) is keyed at frame ${ph.to}, eased from the shot before`, "dim");
+    h += codeBlock(`yaw, elevation, distance, look = ${yaw.toFixed(1)}, ${elev.toFixed(1)}, ${dist.toFixed(2)}, ${look.toFixed(2)}`, "py");
+  } else h += note(`# The camera is yours. Tick Director's camera to hand it back to SHOTS.`, "dim");
+  return h;
+}
+
+let lastPanelKey = "";
+function renderPanel() {
+  $("edFrame").textContent = `frame ${state.f}`;
+  if (!state.sql || !state.ready) return;
+  const key = `${state.tab}|${state.f}|${state.pinned}|${state.director}|${state.tab === "gn" && state.director ? Math.round(state.fc * 4) : ""}`;
+  if (key === lastPanelKey) return;
+  lastPanelKey = key;
+  if (state.tab === "sql") $("paneSql").innerHTML = paneSql(state.f);
+  else $("paneGn").innerHTML = paneGn(state.f);
+}
+
+/* ------------------------------------------------------------------ the rest of the UI */
+function renderCaption() {
+  const cap = $("cap");
+  if (state.view !== "replay" || !state.ready) { cap.hidden = true; return; }
+  const ph = phaseAt(state.f), f = state.f;
+  const alpha = Math.min(1, (f - ph.from + 1) / 10, (ph.to - f + 1) / 10);
+  cap.hidden = false;
+  cap.style.opacity = alpha;
+  if (cap.dataset.phase !== ph.name) { cap.innerHTML = hl(ph.caption, "sql"); cap.dataset.phase = ph.name; }
+}
+function updateUI() {
+  const f = state.f, ph = phaseAt(f);
+  $("rFrame").textContent = f;
+  $("rTime").textContent = ((f - 1) / FPS).toFixed(1);
+  const chip = $("rPhase");
+  chip.querySelector("i").style.background = ph.color;
+  chip.querySelector("span").textContent = ph.name;
+  const rg = $("range");
+  if (+rg.value !== f) rg.value = f;
+  rg.setAttribute("aria-valuetext", `Frame ${f}, ${ph.name}`);
+  document.querySelectorAll("[data-live-frame]").forEach(el => el.textContent = f);
+  if (state.ready) {
+    const n = counts[2] + counts[4] + counts[6], p = costs[2] + costs[4] + costs[6];
+    $("mScreen").textContent = gbp(p);
+    $("mScreenN").textContent = `${fmt(n)} brick${n === 1 ? "" : "s"}`;
+    $("mBought").textContent = gbp(D.boughtP[f]);
+    $("mBoughtN").textContent = `${fmt(D.boughtN[f])} of ${fmt(D.N)} bricks`;
+    $("mBar").style.width = (D.boughtP[f] / D.totalP * 100) + "%";
+  }
+  const pct = ((f - 0.5) / LAST * 100) + "%";
+  document.querySelectorAll(".life-track .ph").forEach(el => el.style.left = pct);
+  renderCaption();
+  renderPanel();
+}
+
+function setFrame(f, fromClock) {
+  f = Math.max(1, Math.min(LAST, Math.round(f)));
+  const changed = f !== state.f;
+  state.f = f;
+  if (!fromClock) state.fc = f;
+  if (state.ready && (changed || !fromClock)) {
+    evaluate(f);
+    if (G) writeMatrices();
+  }
+  if (state.view === "render" && !fromClock) { const v = $("vid"); if (v.readyState >= 1) v.currentTime = (f - 0.5) / FPS; }
+  updateUI();
+}
+
+function setPlaying(p) {
+  state.playing = p;
+  $("icoPlay").hidden = p; $("icoPause").hidden = !p;
+  $("play").setAttribute("aria-label", p ? "Pause" : "Play");
+  const v = $("vid");
+  if (state.view === "render") {
+    if (p) { if (state.f >= LAST) setFrame(1); v.playbackRate = state.speed; v.currentTime = (state.f - 0.5) / FPS; v.play().catch(() => {}); }
+    else v.pause();
+  } else if (p && state.f >= LAST) setFrame(1);
+  lastTs = 0;
+}
+
+function setView(view) {
+  if (view === "replay" && !G) view = "render";
+  state.view = view;
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+  const v = $("vid");
+  $("gl").hidden = view !== "replay";
+  v.hidden = view !== "render";
+  $("dirWrap").hidden = view !== "replay";
+  $("badge").textContent = view === "replay" ? "Browser replay · drag to look round · click a brick" : "Blender render · Cycles, 64 samples, 720p copy";
+  if (view === "render") { v.playbackRate = state.speed; if (v.readyState >= 1) v.currentTime = (state.f - 0.5) / FPS; if (state.playing) v.play().catch(() => {}); }
+  else { v.pause(); state.fc = state.f; if (G) G.dirty = true; }
+  renderCaption();
+}
+
+let lastTs = 0;
+function loop(ts) {
+  if (state.playing && (state.ready || state.view === "render")) {
+    if (state.view === "render") {
+      const v = $("vid");
+      const f = Math.floor(v.currentTime * FPS) + 1;
+      if (v.ended || f >= LAST) { setFrame(LAST, true); setPlaying(false); }
+      else if (f !== state.f) { state.fc = f; setFrame(f, true); }
+    } else {
+      const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0;
+      state.fc += dt * FPS * state.speed;
+      if (state.fc >= LAST) { state.fc = LAST; setFrame(LAST, true); setPlaying(false); }
+      else setFrame(Math.floor(state.fc), true);
+      if (G) G.dirty = true;
+    }
+  }
+  lastTs = ts;
+  if (G && state.view === "replay" && G.dirty) {
+    placeCamera();
+    G.renderer.render(G.scene, G.camera);
+    G.dirty = false;
+    if (state.tab === "gn" && state.director && state.playing) renderPanel();
+  }
+  requestAnimationFrame(loop);
+}
+
+/* controls */
+$("play").addEventListener("click", () => setPlaying(!state.playing));
+$("prev").addEventListener("click", () => { setPlaying(false); setFrame(state.f - 1); });
+$("next").addEventListener("click", () => { setPlaying(false); setFrame(state.f + 1); });
+$("range").addEventListener("input", e => { setFrame(+e.target.value); });
+$("speed").addEventListener("change", e => { state.speed = +e.target.value; $("vid").playbackRate = state.speed; });
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+$("director").addEventListener("change", e => {
+  if (!e.target.checked && G) { const [yaw, elev, dist] = shotAt(state.fc); state.free = { yaw, elev, dist }; }
+  state.director = e.target.checked; state.fc = state.f; if (G) G.dirty = true; lastPanelKey = ""; renderPanel();
+});
+$("showSql").addEventListener("change", e => {
+  state.sql = e.target.checked;
+  $("player").classList.toggle("sql-on", state.sql);
+  $("editor").hidden = !state.sql;
+  lastPanelKey = ""; renderPanel();
+});
+document.querySelectorAll(".ed-tabs [role=tab]").forEach(b => b.addEventListener("click", () => {
+  state.tab = b.dataset.tab;
+  document.querySelectorAll(".ed-tabs [role=tab]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  $("paneSql").hidden = state.tab !== "sql"; $("paneGn").hidden = state.tab !== "gn";
+  lastPanelKey = ""; renderPanel();
+}));
+$("paneGn").addEventListener("click", e => {
+  const tr = e.target.closest("tr[data-i]");
+  if (tr) { state.pinned = +tr.dataset.i; if (G) writeMatrices(); lastPanelKey = ""; renderPanel(); }
+});
+$("stage").addEventListener("keydown", e => {
+  if (e.key === " ") { e.preventDefault(); setPlaying(!state.playing); }
+  else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setPlaying(false); setFrame(state.f + (e.key === "ArrowRight" ? 1 : -1) * (e.shiftKey ? 10 : 1)); }
+});
+
+/* drag to orbit, click to pin a brick */
+(function pointer() {
+  const cv = $("gl");
+  let down = null;
+  cv.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, moved: false }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => {
+    if (!down || !G) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!down.moved && Math.hypot(dx, dy) < 5) return;
+    if (!down.moved) {
+      down.moved = true; cv.classList.add("dragging");
+      if (state.director) { const [yaw, elev, dist] = shotAt(state.fc); state.free = { yaw, elev, dist }; state.director = false; $("director").checked = false; lastPanelKey = ""; }
+    }
+    state.free.yaw -= (e.clientX - (down.lx ?? down.x)) * 0.35;
+    state.free.elev = Math.max(-5, Math.min(80, state.free.elev + (e.clientY - (down.ly ?? down.y)) * 0.3));
+    down.lx = e.clientX; down.ly = e.clientY; G.dirty = true;
+  });
+  cv.addEventListener("pointerup", e => {
+    cv.classList.remove("dragging");
+    if (down && !down.moved && G && state.ready) {
+      const r = cv.getBoundingClientRect();
+      G.raycaster.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: -((e.clientY - r.top) / r.height) * 2 + 1 }, G.camera);
+      const hit = G.raycaster.intersectObject(G.bricks)[0];
+      state.pinned = hit ? hit.instanceId : -1;
+      writeMatrices(); lastPanelKey = "";
+      if (hit && state.sql && state.tab !== "gn") $("tabGn").click(); else renderPanel();
+    }
+    down = null;
+  });
+  cv.addEventListener("wheel", e => {
+    if (!G) return;
+    e.preventDefault();
+    if (state.director) { const [yaw, elev, dist] = shotAt(state.fc); state.free = { yaw, elev, dist }; state.director = false; $("director").checked = false; lastPanelKey = ""; }
+    state.free.dist = Math.max(0.8, Math.min(4, state.free.dist * Math.exp(e.deltaY * 0.001)));
+    G.dirty = true;
+  }, { passive: false });
+})();
+
+/* ------------------------------------------------------------------ load the script */
+const LIVES = [
+  ["2:1000", "Neck", "Below the rewind line (Y ≤ 12). Built once, never touched again."],
+  ["2:1110", "Face and sides", "Built, rewound, then built again with the skin."],
+  ["2:1111", "Face and sides, in the cutaway", "Built, rewound, rebuilt, then cut away."],
+  ["2:0010", "Crown", "Above the stop line (Y > 53). Its only life starts when the skin goes back on."],
+  ["2:0011", "Crown, in the cutaway", "Arrives with the skin, leaves in the cutaway."],
+  ["4:1000", "Skull", "Grows in step D and stays."],
+  ["4:1100", "Skull, in the cutaway", "Grows in step D, then lifts out after the skin above it."],
+  ["6:1000", "Brain", "Grows in step C and stays to the end."],
+];
+
+function buildLives() {
+  const groups = {};
+  for (let i = 0; i < D.N; i++) {
+    const key = D.M[i] + ":" + [D.T1[i], D.T2[i], D.T3[i], D.T4[i]].map(v => v < NEVER ? 1 : 0).join("");
+    (groups[key] = groups[key] || []).push(i);
+  }
+  const x = v => ((Math.min(v, LAST + 1) - 1) / LAST * 100);
+  const chart = $("lifeChart"), sample = [];
+  for (const [key, name, blurb] of LIVES) {
+    const g = groups[key]; if (!g) continue;
+    g.sort((a, b) => Math.min(D.T1[a], D.T3[a]) - Math.min(D.T1[b], D.T3[b]) || a - b);
+    const i = g[Math.floor(g.length / 2)];
+    sample.push([i, name]);
+    const T = [D.T1[i], D.T2[i], D.T3[i], D.T4[i]], hex = D.hex[i];
+    let bars = "";
+    if (T[0] < NEVER) bars += `<span class="bar" style="left:${x(T[0])}%;width:${x(T[1]) - x(T[0])}%;background:#${hex}"></span>`;
+    if (T[2] < NEVER) bars += `<span class="bar" style="left:${x(T[2])}%;width:${x(T[3]) - x(T[2])}%;background:#${hex}"></span>`;
+    const vals = T.map((t, k) => `${TNAME[k]} <b>${t < NEVER ? t : "NULL"}</b>`).join(" · ");
+    const row = document.createElement("button");
+    row.type = "button"; row.className = "life";
+    row.innerHTML = `<span class="life-label"><strong>${esc(name)}</strong><span>${fmt(g.length)} bricks. ${esc(blurb)}</span></span>` +
+      `<span class="life-right"><span class="life-track">${bars}<span class="ph"></span></span><span class="life-vals">brick ${D.ID[i]} · ${vals}</span></span>`;
+    row.setAttribute("aria-label", `${name}: ${g.length} bricks. Show brick ${D.ID[i]} in the replay.`);
+    row.addEventListener("click", () => {
+      state.pinned = i;
+      const first = Math.min(T[0], T[2]);
+      setPlaying(false);
+      if (G) setView("replay");
+      setFrame(first + 2);
+      if (state.sql && state.tab !== "gn") $("tabGn").click();
+      $("watch").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+    chart.appendChild(row);
+  }
+  $("vsSample").innerHTML = `<table class="rg"><tr><th class="rn"></th><th>BrickID</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th></th></tr>` +
+    sample.map(([i, name], n) => `<tr><td class="rn">${n + 1}</td><td class="num">${D.ID[i]}</td>${tv(D.T1[i])}${tv(D.T2[i])}${tv(D.T3[i])}${tv(D.T4[i])}<td class="d">-- ${esc(name.toLowerCase())}</td></tr>`).join("") + `</table>`;
+}
+
+function load(rows) {
+  const N = rows.length;
+  const I32 = () => new Int32Array(N), F64 = () => new Float64Array(N), F32 = () => new Float32Array(N);
+  const d = { N, ID: I32(), M: new Uint8Array(N), P: I32(), C: I32(), X: I32(), Y: I32(), Z: I32(), SXg: I32(), SZg: I32(),
+    T1: F64(), T2: F64(), T3: F64(), T4: F64(), hex: new Array(N), BX: F32(), BY: F32(), BZ: F32(), W: F32(), Dp: F32() };
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, y0 = Infinity, y1 = -Infinity, S = 0;
+  rows.forEach((r, i) => {
+    const [id, m, part, col, x, y, z, sx, sz, t1, t2, t3, t4] = r;
+    d.ID[i] = id; d.M[i] = m; d.P[i] = part; d.C[i] = col; d.X[i] = x; d.Y[i] = y; d.Z[i] = z; d.SXg[i] = sx; d.SZg[i] = sz;
+    d.T1[i] = t1 < 0 ? NEVER : t1; d.T2[i] = t2 < 0 ? NEVER : t2; d.T3[i] = t3 < 0 ? NEVER : t3; d.T4[i] = t4 < 0 ? NEVER : t4;
+    d.hex[i] = (COLOURS[col] || ["", "999999"])[1];
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x + sx); z0 = Math.min(z0, z); z1 = Math.max(z1, z + sz); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    S += sx * sz;
+  });
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  d.top = (y1 - y0 + 1) * LAYER;
+  d.S = S; d.SB = new Int32Array(S); d.SX3 = new Float32Array(S); d.SY3 = new Float32Array(S); d.SZ3 = new Float32Array(S);
+  let k = 0;
+  for (let i = 0; i < N; i++) {
+    // Blender's world() turned into three.js axes (Y up, the face towards +z)
+    d.BX[i] = (d.X[i] + d.SXg[i] / 2 - cx) * STUD; d.BY[i] = (d.Y[i] + 0.5 - y0) * LAYER; d.BZ[i] = (d.Z[i] + d.SZg[i] / 2 - cz) * STUD;
+    d.W[i] = d.SXg[i] * STUD - GAP; d.Dp[i] = d.SZg[i] * STUD - GAP;
+    for (let a = 0; a < d.SXg[i]; a++) for (let b = 0; b < d.SZg[i]; b++, k++) {
+      d.SB[k] = i;
+      d.SX3[k] = (d.X[i] + a + 0.5 - cx) * STUD; d.SY3[k] = (d.Y[i] + 1 - y0) * LAYER + STUD_H / 2; d.SZ3[k] = (d.Z[i] + b + 0.5 - cz) * STUD;
+    }
+  }
+  // every frame number a brick carries, for the panel's "n = … get T1 = f" line and the spotlight
+  d.events = Array.from({ length: LAST + 2 }, () => []);
+  for (let i = 0; i < N; i++) [d.T1[i], d.T2[i], d.T3[i], d.T4[i]].forEach((t, kk) => { if (t <= LAST + 1) d.events[t].push({ i, k: kk }); });
+  d.lastEvent = new Int32Array(LAST + 2).fill(-1);
+  for (let f = 1, last = -1; f <= LAST + 1; f++) { if (d.events[f].length) last = d.events[f][d.events[f].length - 1].i; d.lastEvent[f] = last; }
+  // the running cost: a brick is bought the first time it appears, and reused after the rewind
+  d.PP = new Int32Array(N);
+  d.boughtN = new Int32Array(LAST + 2); d.boughtP = new Int32Array(LAST + 2); d.totalP = 0;
+  for (let i = 0; i < N; i++) {
+    d.PP[i] = PRICE_P[d.P[i]] || 0; d.totalP += d.PP[i];
+    const first = Math.min(d.T1[i], d.T3[i]);
+    if (first <= LAST) { d.boughtN[first]++; d.boughtP[first] += d.PP[i]; }
+  }
+  for (let f = 1; f <= LAST + 1; f++) { d.boughtN[f] += d.boughtN[f - 1]; d.boughtP[f] += d.boughtP[f - 1]; }
+  d.stepRange = {};
+  for (const [name, st] of Object.entries(STEPS)) {
+    if (st.hold) continue;
+    let lo = Infinity, hi = -Infinity;
+    for (let f = 1; f <= LAST + 1; f++) if (d.events[f].some(e => st.moves.some(([m, kk]) => d.M[e.i] === m && e.k === kk))) { lo = Math.min(lo, f); hi = f; }
+    d.stepRange[name] = [lo, hi];
+  }
+  D = d;
+  vis = new Uint8Array(N); up = new Float32Array(N);
+}
+
+/* ------------------------------------------------------------------ the shopping list exports */
+const scopeModels = () => $("scopeHead").checked ? [2] : [2, 4, 6];
+const pick = models => { const out = []; for (let i = 0; i < D.N; i++) if (models.includes(D.M[i])) out.push(i); return out; };
+
+/* LDraw, written exactly as lego.LDraw (06_LDraw.sql) does: 20 LDU a stud, 24 a layer, Y down,
+   Z flipped so the face is at the front, a 0 STEP after every layer. One shared centre, so
+   the skull and brain land inside the head. */
+function ldrawText(models) {
+  const idx = pick(models);
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, y0 = Infinity;
+  for (const i of idx) { x0 = Math.min(x0, D.X[i]); x1 = Math.max(x1, D.X[i] + D.SXg[i]); z0 = Math.min(z0, D.Z[i]); z1 = Math.max(z1, D.Z[i] + D.SZg[i]); y0 = Math.min(y0, D.Y[i]); }
+  const cx = Math.trunc((x0 + x1) / 2), cz = Math.trunc((z0 + z1) / 2);     // int / int in T-SQL
+  const lines = models.length === 1
+    ? ["0 Trevor head (2x life size)", "0 Name: trevor_head_2x.ldr"]
+    : ["0 Trevor head, skull and brain (2x life size)", "0 Name: trevor_head_skull_brain_2x.ldr"];
+  lines.push("0 Author: LegoSQL on SQL Server 2025");
+  idx.sort((a, b) => D.Y[a] - D.Y[b] || D.Z[a] - D.Z[b] || D.X[a] - D.X[b]);
+  let layer = null;
+  for (const i of idx) {
+    if (layer !== null && D.Y[i] !== layer) lines.push("0 STEP");
+    layer = D.Y[i];
+    const x = (2 * D.X[i] + D.SXg[i] - 2 * cx) * 10, y = -(D.Y[i] - y0 + 1) * 24, z = -(2 * D.Z[i] + D.SZg[i] - 2 * cz) * 10;
+    const rot = D.SXg[i] >= D.SZg[i] ? "1 0 0 0 1 0 0 0 1" : "0 0 1 0 1 0 -1 0 0";
+    lines.push(`1 ${D.C[i]} ${x + 0} ${y + 0} ${z + 0} ${rot} ${D.P[i]}.dat`);
+  }
+  lines.push("0 STEP");
+  return lines.join("\r\n") + "\r\n";
+}
+
+/* the same columns as lego.KitPartsList(2, 4, 6) */
+function partsRows(models) {
+  const map = new Map();
+  for (const i of pick(models)) {
+    const key = D.P[i] * 1000 + D.C[i];
+    const r = map.get(key) || { p: D.P[i], c: D.C[i], 2: 0, 4: 0, 6: 0, q: 0 };
+    r[D.M[i]]++; r.q++; map.set(key, r);
+  }
+  return [...map.values()].sort((a, b) => a.p - b.p || a.c - b.c);
+}
+function csvText(models) {
+  const rows = partsRows(models);
+  return ["PartID,Part,ColourID,Colour,Head,Skull,Brain,Quantity,PriceGBP,TotalGBP",
+    ...rows.map(r => [r.p, `Brick ${PARTS[r.p]}`, r.c, (COLOURS[r.c] || ["?"])[0], r[2], r[4], r[6], r.q,
+      (PRICE_P[r.p] / 100).toFixed(2), (r.q * PRICE_P[r.p] / 100).toFixed(2)].join(","))].join("\r\n") + "\r\n";
+}
+function readmeText(models, ldrName) {
+  const rows = partsRows(models), n = rows.reduce((s, r) => s + r.q, 0), p = rows.reduce((s, r) => s + r.q * PRICE_P[r.p], 0);
+  return [
+    models.length === 1 ? "Trevor's head in LEGO, 2x life size" : "Trevor's head, skull and brain in LEGO, 2x life size",
+    "Made by LegoSQL: voxelised, coloured and bricked in SQL Server 2025.",
+    "",
+    `${fmt(n)} bricks in ${rows.length} part and colour lines. ${gbp(p)} at LEGO Pick a Brick UK prices, read on 23 November 2026.`,
+    "",
+    ldrName,
+    "  LDraw, the open file format for LEGO models. One line per brick: colour, position, rotation, part.",
+    "  There's a 0 STEP after every layer, so it reads as layer-by-layer building instructions.",
+    "  Opens in BrickLink Studio, LeoCAD and LDView. Studio can turn it into a BrickLink wanted list.",
+    "",
+    "parts_list.csv",
+    "  One row per part and colour, split by model, with UK prices. The same columns as lego.KitPartsList.",
+    "  PartID is the LDraw/LEGO design number; ColourID is the LDraw colour code.",
+    "",
+    "Notes",
+    "  One price per part. Where Pick a Brick shows a range across colours (2x4, 2x6) it's the standard, higher price.",
+    "  Pick a Brick doesn't stock every part in every colour (the 2x8 comes in 13), so some lines would come from BrickLink.",
+    models.length === 1 ? "" : "  The head is a two-stud shell; the skull fits the gap inside it and the brain sits inside the skull. Build all three together, layer by layer.",
+    "",
+  ].join("\r\n");
+}
+
+async function offer(filename, data) {
+  const st = $("exportStatus");
+  const viewer = window.claude && typeof window.claude.use === "function";
+  if (viewer) {
+    let dl = null;
+    try { dl = await window.claude.use("downloads"); } catch (e) { dl = null; }
+    if (!dl) { st.textContent = "Downloads aren't available in this view."; return; }
+    try {
+      const r = await dl.save({ filename, data });
+      st.textContent = r && r.status === "saved" ? `Saved ${filename}.` : "";
+    } catch (e) {
+      const code = e && e.code;
+      st.textContent = code === "declined" ? "Not saved." : code === "rate_limited" ? "A save is already waiting for an answer. Try again in a moment." : "Downloads aren't available in this view.";
+    }
+    return;
+  }
+  // outside claude.ai, e.g. on the blog: an ordinary download link
+  const blob = data instanceof Blob ? data : new Blob([data], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  st.textContent = `Downloaded ${filename}.`;
+}
+
+$("dlKit").addEventListener("click", async () => {
+  if (!D) return;
+  const btn = $("dlKit"), models = scopeModels(), st = $("exportStatus");
+  if (!window.JSZip) { st.textContent = "The zip library didn't load. The parts list on its own still works."; return; }
+  const base = models.length === 1 ? "trevor_head_2x" : "trevor_head_skull_brain_2x";
+  btn.disabled = true; st.textContent = "Building the kit…";
+  try {
+    const zip = new JSZip();
+    zip.file(`${base}.ldr`, ldrawText(models));
+    zip.file("parts_list.csv", csvText(models));
+    zip.file("README.txt", readmeText(models, `${base}.ldr`));
+    const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE" });
+    st.textContent = "";
+    await offer(`${base}_lego_kit.zip`, blob);
+  } finally { btn.disabled = false; }
+});
+$("dlCsv").addEventListener("click", () => {
+  if (!D) return;
+  const models = scopeModels();
+  offer(models.length === 1 ? "trevor_head_2x_parts.csv" : "trevor_head_skull_brain_2x_parts.csv", csvText(models));
+});
+
+fetch("bricks.json")
+  .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
+  .then(rows => {
+    load(rows);
+    state.ready = true;
+    $("dlKit").disabled = false; $("dlCsv").disabled = false;
+    const ok = initThree();
+    $("stageMsg").hidden = true;
+    if (!ok) { setView("render"); document.querySelector('.seg [data-view="replay"]').disabled = true; }
+    buildLives();
+    setFrame(state.f);
+  })
+  .catch(() => {
+    state.ready = false;
+    setView("render");
+    $("stageMsg").hidden = true;
+    $("badge").textContent = "bricks.json didn't load, so the replay and the SQL panel are off. The Blender render still plays.";
+  });
+
+$("vid").addEventListener("error", () => { if (state.view === "render") { $("stageMsg").hidden = false; $("stageMsg").textContent = "Couldn't load the Blender render."; } });
+$("vid").addEventListener("loadedmetadata", () => { if (state.view === "render") $("vid").currentTime = (state.f - 0.5) / FPS; });
+resize();
+updateUI();
+requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,153 @@
+---
+// "Everything I've Made SQL Server Do": every project in src/content/projects with status "made",
+// grouped, with links to its stories and code. Any story not yet filed under a project shows up
+// automatically under "Just published", so the page never goes stale.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageMeta from '../components/PageMeta.astro';
+import { getPosts, getProjects, gitHistory, formatDate, titleHtml, url } from '../lib';
+
+const posts = await getPosts();
+const byId = new Map(posts.map((p) => [p.id, p]));
+const made = (await getProjects()).filter((p) => p.data.status === 'made');
+const NOT_SQL = 'Not SQL, but mine';
+const ORDER = ['Games', 'Other computers', 'Language and search', 'Sound', 'Shape and space', 'Close to home'];
+const groups = [...new Set([...ORDER, ...made.map((p) => p.data.group)])].filter(
+  (g) => g !== NOT_SQL && made.some((p) => p.data.group === g),
+);
+
+const entries = await Promise.all(
+  made.map(async (p) => ({
+    p,
+    Content: (await render(p)).Content,
+    stories: p.data.posts.map((id) => byId.get(id)).filter((s) => s !== undefined),
+  })),
+);
+const filed = new Set(made.flatMap((p) => p.data.posts));
+const unfiled = posts.filter((p) => !filed.has(p.id));
+const sqlCount = made.filter((p) => p.data.group !== NOT_SQL).length;
+const updated = gitHistory('src/content/projects')[0];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const lessons = [
+  ['Wide beats deep.', 'SQL Server is extraordinary at wide work: do the same thing to five and a bit million pixels at once. It’s terrible at deep work, where every step waits on the one before. Most of these projects came down to the ratio between the two. Emulating a 68000 with a full custom chipset is almost entirely deep work, and that’s where it dies.'],
+  ['The data was already relational.', 'A WAD file is a set of tables, and so is a tracker module. It took me a while to see that Doom was a relational structure, but Elite was a database from the outset: its galaxy is a space stock system in its rawest form. A surprising amount of old software was a database all along, dressed up as something else.'],
+  ['Approach it as a watchmaker would.', 'Start with the shapes and sizes of the parts, not the maths behind making a gear. I’m not a maths expert, but I can understand how the shapes fit together because I can take a watch apart. Eventually the maths comes in and explains it. That’s why the animations draw so much interest: you can see what might be happening, then apply the maths needed to recreate it.'],
+  ['Constraints are free testers.', 'A primary key on the Doom framebuffer turned an invisible bug into a hard error. The original engine never noticed it. On the AS/400 I caught the deletion bug because I’d written a second version whose only job was to disagree with the first.'],
+  ['Check the boring stuff first.', 'When the music was slow, it wasn’t the maths. It was the commits. When the sound didn’t come out of the speakers, it was going to my headphones. Out of every article or story I’ve written, that was the most embarrassing. Well, apart from thinking that to put one of those BASIC programs on a C15 tape I’d have to type really fast, and I’m only just getting used to typing with two fingers.'],
+  ['Engines will cheat if you let them.', 'The spelling corrector learnt to delete evidence to lower its own score. On a log-analysis tool. Whatever you’re measuring, something will find a way to game it.'],
+];
+---
+<Base title="Everything I’ve Made SQL Server Do" description="SQL Server has drawn, played games, pretended to be other computers and made music. This is the index of all of it.">
+  <section class="pj-hero">
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <h1>Everything I’ve Made SQL Server Do</h1>
+      <p class="lede">SQL Server has drawn, played games, pretended to be other computers and made music. This is the index of all of it, and I’ll keep adding to it.</p>
+      <p class="pj-hero-meta"><PageMeta updated={updated} /></p>
+      <nav class="pj-jump" aria-label="Sections">
+        {groups.map((g) => <a href={`#${slug(g)}`}>{g}</a>)}
+        <a href="#lessons">What it’s taught me</a>
+        <a class="pj-jump-next" href={url('/next/')}>What’s next →</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap pj">
+    <section class="pj-intro prose">
+      <h2>Why a database</h2>
+      <p>I’ve spent about thirty years with SQL Server. I’ve written books about it, and Microsoft gave me an MVP award for it. For nearly all of that time I used it the way everyone does. Put the data in, get the data out, repeat.</p>
+      <p>This summer I started asking it to do things it was never meant to do. First a language model. Then Doom, Elite, a bouncing ball and a ZX Spectrum. Then the AS/400 I learnt my trade on, a synthesiser, 1.7 million speeches from Parliament and Feynman’s safes. Just recently, building my own head out of Lego.</p>
+      <p>People ask why. Other languages do this far better. Well, I didn’t learn all those other languages. I learnt Excel, which ran out of rows, so I learnt SQL. It’s as simple as that. I talk about it in more detail in the articles.</p>
+      <p>I chose the games because they were groundbreaking when they came out. Seeing the Amiga bouncing ball for the first time blew me away, and memories like that are what made many of us choose this as a career. I wanted other people to feel what we all felt when we first saw them.</p>
+      <p>It turns out it’s just as I believed. SQL Server is the database I’ve used my entire career, and its developers and technical community are by far the most professional, smart, open and supportive group of people I’ve seen anywhere in the world.</p>
+    </section>
+
+    <section class="pj-rules" aria-labelledby="rules">
+      <h2 id="rules" class="section-title">The rules</h2>
+      <p>Every project was meant to follow some basic rules. I’m not that obsessive, but they do let me show where it works and where it clearly doesn’t. The hardest thing for me was admitting defeat and using PostGIS, because SQL Server just doesn’t have the features and Microsoft seemed to stop developing them in 2013. The rules were there to make me finish the Doom article.</p>
+      <ol>
+        <li><strong>The database is the machine.</strong> Memory is a table. The CPU is a stored procedure. The display is a join. The heavy lifting happens in T-SQL.</li>
+        <li><strong>The client is just a window.</strong> PowerShell or a bit of Python shows the frame and passes the keypresses back. It doesn’t do the thinking.</li>
+        <li><strong>It runs on a real instance.</strong> Mine. Every result in these articles came off my own SQL Server, errors and all.</li>
+        <li><strong>Sets first, loops only when I have to.</strong> I only reach for a loop when the problem really is sequential. Knowing where that line falls turned out to be the whole game.</li>
+      </ol>
+    </section>
+
+    {unfiled.length > 0 && (
+      <section class="pj-group" id="just-published">
+        <h2 class="pj-group-title">Just published</h2>
+        <div class="pj-grid">
+          {unfiled.map((s) => (
+            <article class="pj-card">
+              <h3><a href={url(`/posts/${s.id}/`)}>{s.data.title}</a></h3>
+              {s.data.subtitle && !s.data.subtitle.endsWith('…') && <p>{s.data.subtitle}</p>}
+              <div class="pj-links"><a class="btn" href={url(`/posts/${s.id}/`)}>Read it</a></div>
+              <p class="pj-date">{formatDate(s.data.date)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {groups.map((g) => (
+      <section class="pj-group" id={slug(g)}>
+        <h2 class="pj-group-title">{g}</h2>
+        <div class="pj-grid">
+          {entries.filter((e) => e.p.data.group === g).map(({ p, Content, stories }) => (
+            <article class="pj-card" id={p.id}>
+              {p.data.draft && <span class="badge draft">Draft, not public</span>}
+              <h3>{stories[0] ? <a href={url(`/posts/${stories[0].id}/`)} set:html={titleHtml(p.data.title)} /> : <Fragment set:html={titleHtml(p.data.title)} />}</h3>
+              <div class="pj-body"><Content /></div>
+              <div class="pj-links">
+                {stories[0] && <a class="btn" href={url(`/posts/${stories[0].id}/`)}>Read it</a>}
+                {p.data.code && <a class="btn ghost" href={p.data.code} target="_blank" rel="noopener">{p.data.codeLabel}</a>}
+              </div>
+              {stories.length > 1 && (
+                <ul class="pj-more">
+                  {stories.slice(1).map((s) => <li><a href={url(`/posts/${s.id}/`)}>{s.data.title}</a></li>)}
+                </ul>
+              )}
+              {stories[0] && <p class="pj-date">First written up {formatDate(stories.at(-1)!.data.date < stories[0].data.date ? stories.at(-1)!.data.date : stories[0].data.date)}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="pj-lessons" id="lessons">
+      <h2 class="pj-group-title">What it’s taught me</h2>
+      <p class="pj-lede">{sqlCount} projects in, the same few lessons keep coming back. None of them is really about games.</p>
+      <div class="pj-lesson-grid">
+        {lessons.map(([head, text]) => (
+          <div class="pj-lesson"><h3>{head}</h3><p>{text}</p></div>
+        ))}
+      </div>
+    </section>
+
+    <aside class="pj-cta">
+      <div>
+        <p class="label">What’s next</p>
+        <h2>What should I build next?</h2>
+        <p>There’s a 3D printer slicer and a Tandem NonStop on the bench. Vote for the ones you want to read about. It’s one click, with no sign-in.</p>
+      </div>
+      <a class="btn" href={url('/next/')}>Vote on what’s next</a>
+    </aside>
+
+    {made.some((p) => p.data.group === NOT_SQL) && (
+      <section class="pj-group" id={slug(NOT_SQL)}>
+        <h2 class="pj-group-title">{NOT_SQL}</h2>
+        <p class="pj-lede">Not everything I write is about databases.</p>
+        <ul class="pj-notsql">
+          {entries.filter((e) => e.p.data.group === NOT_SQL).map(({ p, Content, stories }) => (
+            <li>
+              {stories[0] ? <a href={url(`/posts/${stories[0].id}/`)} set:html={titleHtml(p.data.title)} /> : <strong set:html={titleHtml(p.data.title)} />}
+              <div class="muted"><Content /></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+  </div>
+</Base>

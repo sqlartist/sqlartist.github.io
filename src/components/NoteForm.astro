@@ -1,0 +1,62 @@
+---
+// A small form that emails Trevor through Web3Forms (the same service as the private note under each story).
+// Used for "Suggest a machine" on the What's next page.
+import settings from '../data/comments.json';
+import profile from '../data/profile.json';
+
+interface Props {
+  subject: string;
+  label: string;
+  button?: string;
+  emailRequired?: boolean;
+  message?: boolean;
+  placeholder?: string;
+  thanks?: string;
+}
+const {
+  subject, label, button = 'Send', emailRequired = false, message = true,
+  placeholder = '', thanks = 'Thank you! It’s on its way to me.',
+} = Astro.props;
+---
+{settings.feedbackKey && (
+  <form class="feedback note-form" action="https://api.web3forms.com/submit" method="POST" data-thanks={thanks}>
+    <p class="label">{label}</p>
+    <input type="hidden" name="access_key" value={settings.feedbackKey} />
+    <input type="hidden" name="subject" value={subject} />
+    <input type="hidden" name="from_name" value={profile.siteTitle} />
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+    <div class="row">
+      <label>Your name<input name="name" maxlength="80" required={!emailRequired} /></label>
+      <label>
+        <span>Email {!emailRequired && <span class="muted">(optional, for a reply)</span>}</span>
+        <input name="email" type="email" maxlength="120" required={emailRequired} />
+      </label>
+    </div>
+    {message && <label>Message<textarea name="message" rows="4" required maxlength="5000" placeholder={placeholder}></textarea></label>}
+    <button class="btn" type="submit">{button}</button>
+    <p class="status small" role="status" aria-live="polite"></p>
+  </form>
+)}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.note-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector('.status')!;
+      const button = form.querySelector('button')!;
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+        form.reset();
+        status.textContent = form.dataset.thanks || 'Thank you!';
+      } catch {
+        status.textContent = 'Sorry, that did not send. Please try again in a moment.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

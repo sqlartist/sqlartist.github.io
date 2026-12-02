@@ -1,0 +1,26 @@
+---
+// "13 Aug 2026 · Updated 11 Nov 2026 · 1,234 views" — the view count is filled in by the browser from GoatCounter
+// and only appears once a page has passed the minimum in src/data/site.json.
+import site from '../data/site.json';
+import { formatDate } from '../lib';
+
+interface Props { published?: Date; updated?: Date; views?: boolean; label?: string }
+const { published, updated, views = true, label = 'Published' } = Astro.props;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+---
+<span class="page-meta">
+  {published && <span><span class="sr-only">{label} </span><time datetime={published.toISOString()}>{formatDate(published)}</time></span>}
+  {updated && <span>Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+  {views && <span class="view-count" data-site={site.goatcounter} data-path={path} data-min={site.minViewsToShow} hidden></span>}
+</span>
+
+<script>
+  import { fetchCount, plural } from '../scripts/goat';
+  document.querySelectorAll<HTMLElement>('.view-count').forEach(async (el) => {
+    const n = await fetchCount(el.dataset.site!, el.dataset.path!);
+    if (n != null && n >= Number(el.dataset.min || 0)) {
+      el.textContent = plural(n, 'view', 'views');
+      el.hidden = false;
+    }
+  });
+</script>

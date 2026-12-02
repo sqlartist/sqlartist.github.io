@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# Never commit a Medium data export: it holds private account details and this repository is public.
+medium-export*
+imports/*.zip

@@ -1,0 +1,84 @@
+---
+// What's next: projects with status "bench" (in progress) or "idea" (places I'd like to go), each with a
+// one-click vote. When one ships, change its status to "made" in Pages CMS and it moves to /projects/.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageMeta from '../components/PageMeta.astro';
+import Vote from '../components/Vote.astro';
+import NoteForm from '../components/NoteForm.astro';
+import { getProjects, gitHistory, plainTitle, titleHtml, url } from '../lib';
+
+const all = await getProjects();
+const withBody = async (list: typeof all) =>
+  Promise.all(list.map(async (p) => ({ p, Content: (await render(p)).Content })));
+const bench = await withBody(all.filter((p) => p.data.status === 'bench'));
+const ideas = await withBody(all.filter((p) => p.data.status === 'idea'));
+const updated = gitHistory('src/content/projects')[0];
+---
+<Base title="What’s next" description="What I’m building next in SQL Server, and a one-click vote on what you’d like to read about first.">
+  <section class="pj-hero">
+    <div class="wrap">
+      <p class="eyebrow">What’s next</p>
+      <h1>What should I build next?</h1>
+      <p class="lede">These are in progress, at various stages, and haven’t been written up yet. I don’t know if I’ll even finish them. Some work but feel uninspiring, and others are a thought that needed to be written down. Vote for the ones you’d like to read about first. It’s one click, with no sign-in.</p>
+      <p class="pj-hero-meta"><PageMeta updated={updated} /></p>
+    </div>
+  </section>
+
+  <div class="wrap pj">
+    <section class="pj-group" id="bench">
+      <h2 class="pj-group-title">On the bench</h2>
+      <div class="pj-grid">
+        {bench.map(({ p, Content }) => (
+          <article class="pj-card next" id={p.id}>
+            <div class="pj-badges">
+              <span class="badge">In progress</span>
+              {p.data.draft && <span class="badge draft">Draft, not public</span>}
+            </div>
+            <h3 set:html={titleHtml(p.data.title)} />
+            <div class="pj-body"><Content /></div>
+            {p.data.code && <p class="pj-code"><a href={p.data.code} target="_blank" rel="noopener">See the code so far</a></p>}
+            <Vote id={p.id} title={plainTitle(p.data.title)} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {ideas.length > 0 && (
+      <section class="pj-group" id="ideas">
+        <h2 class="pj-group-title">Where I’d like to go</h2>
+        <div class="pj-grid">
+          {ideas.map(({ p, Content }) => (
+            <article class="pj-card next" id={p.id}>
+              <div class="pj-badges">
+                <span class="badge idea">Idea</span>
+                {p.data.draft && <span class="badge draft">Draft, not public</span>}
+              </div>
+              <h3 set:html={titleHtml(p.data.title)} />
+              <div class="pj-body"><Content /></div>
+              <Vote id={p.id} title={plainTitle(p.data.title)} />
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="pj-suggest" id="suggest">
+      <h2 class="pj-group-title">Your idea</h2>
+      <p class="pj-lede">If you’ve got a machine you’d like to see running inside a database, tell me. I’ve probably already thought about it.</p>
+      <NoteForm
+        subject="Idea for what's next"
+        label="Suggest a machine"
+        button="Send my idea"
+        placeholder="The machine, game or dataset, and why you'd like to see it in SQL Server"
+        thanks="Thank you! I read every one."
+      />
+    </section>
+
+    <p class="pj-small muted">
+      How the votes work: each vote is counted anonymously by GoatCounter, the cookie-free visitor counter this blog
+      already uses. Your browser remembers that you’ve voted so the button stays ticked. Nothing else is kept.
+      See what’s already finished on the <a href={url('/projects/')}>projects page</a>.
+    </p>
+  </div>
+</Base>
