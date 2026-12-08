@@ -6,6 +6,7 @@ import Avatar from '../../components/Avatar.astro';
 import PostCard from '../../components/PostCard.astro';
 import Responses from '../../components/Responses.astro';
 import PageMeta from '../../components/PageMeta.astro';
+import ImageZoom from '../../components/ImageZoom.astro';
 import profile from '../../data/profile.json';
 import { getPosts, lastUpdated, readingTime, tagSlug, url, type Post } from '../../lib';
 
@@ -57,6 +58,7 @@ const enc = encodeURIComponent;
     <div class="prose">
       <Content />
     </div>
+    <ImageZoom />
     {runIt && (
       <aside class="run-it" id="run-it">
         <div class="run-head">

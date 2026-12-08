@@ -1,0 +1,31 @@
+---
+// Click a picture in a story to see it full size. Click it again, or press Escape, to close.
+---
+<div id="zoom" class="zoom" hidden role="dialog" aria-modal="true" aria-label="Picture, full size"><img alt="" /></div>
+
+<style is:global>
+  .prose img { cursor: zoom-in; }
+  .prose a img { cursor: pointer; }
+  .zoom { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+          padding: 2vmin; background: rgba(10, 12, 20, 0.93); cursor: zoom-out; }
+  .zoom[hidden] { display: none; }
+  .zoom img { max-width: 100%; max-height: 100%; width: auto; height: auto; margin: 0; border-radius: 4px; }
+</style>
+
+<script>
+  const box = document.getElementById('zoom');
+  const big = box?.querySelector('img');
+  if (box && big) {
+    const close = () => { box.hidden = true; big.removeAttribute('src'); };
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      // pictures in the story only; a picture that is already a link keeps doing what the link does
+      if (!(t instanceof HTMLImageElement) || !t.closest('.prose') || t.closest('a')) return;
+      big.src = t.currentSrc || t.src;
+      big.alt = t.alt;
+      box.hidden = false;
+    });
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+  }
+</script>
