@@ -1,5 +1,6 @@
 ---
 title: "Rebuilding Britain’s Quantum Lottery Machine in SQL"
+mediumUrl: "https://medium.com/beyond-localhost/rebuilding-britains-quantum-lottery-machine-in-sql-854fa3c8dd64"
 subtitle: "From Bletchley Park codebreakers and Tommy Flowers’ neon tubes to real quantum light from Canberra—running inside SQL Server and PostgreSQL."
 date: 2026-12-07T22:00:00.000Z
 cover: "/images/ernie/13-prizes-over-time.gif"

@@ -1,5 +1,6 @@
 ---
 title: "Ten Glowing Marbles Picked a Millionaire (in SQL)"
+mediumUrl: "https://medium.com/beyond-localhost/ten-glowing-marbles-picked-a-millionaire-in-sql-991f7fdc0aca"
 subtitle: "eBay uranium glass, a home-made Geiger counter, Richard Feynman, and a Premium Bonds draw decided by radioactive decay in SQL Server."
 date: 2026-12-07T22:05:00.000Z
 cover: "/images/ernie/27-marbles-under-uv.jpg"

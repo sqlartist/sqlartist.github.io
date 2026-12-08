@@ -1,5 +1,6 @@
 ---
 title: "A Blue Whale in Lego. Life Size. Inside SQL Server 2025."
+mediumUrl: "https://medium.com/@trevor.dwyer/a-blue-whale-in-lego-life-size-inside-sql-server-2025-57d064796e0c"
 subtitle: "27,265,263 bricks, 30 metres long, £7.8 million at LEGO's own prices, and it would take 3,156 days to build."
 date: 2026-12-08T10:00:00.000Z
 cover: "/blue-whale-in-lego/img/cover.jpg"
