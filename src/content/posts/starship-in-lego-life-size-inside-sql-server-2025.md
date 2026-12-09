@@ -1,5 +1,6 @@
 ---
 title: "Starship in Lego. Life Size. Inside SQL Server 2025."
+mediumUrl: "https://medium.com/@trevor.dwyer/starship-in-lego-life-size-inside-sql-server-2025-c0da179c1b4b"
 subtitle: "28,113,593 bricks, 121.5 metres tall, £3.7 million at LEGO's own prices, and it built in one run."
 date: 2026-12-09T15:00:00.000Z
 cover: "/starship-in-lego/img/cover.jpg"
