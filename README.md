@@ -1,6 +1,6 @@
 # sqlartist – Trevor Dwyer's blog
 
-A fast, free blog with a Medium-style reading layout, a blue and gold theme, a
+A fast, free blog with a Medium-style reading layout, the sqlartist brand (Ink, Paper and five syntax colours), a
 profile page, and every story imported from Medium. You never need to touch
 code: you write in the browser and the site rebuilds itself.
 
