@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b2545"/><text x="32" y="44" font-family="Georgia,serif" font-size="36" font-weight="700" text-anchor="middle" fill="#d4a72c">S</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 136" width="136" height="136" role="img" aria-label="sqlartist">
+<title>sqlartist</title>
+<rect width="136" height="136" rx="24" fill="#0D0F14"/>
+<rect x="34" y="10" width="20" height="20" rx="2.5" fill="#5B8CFF"/>
+<rect x="58" y="10" width="20" height="20" rx="2.5" fill="#5B8CFF"/>
+<rect x="82" y="10" width="20" height="20" rx="2.5" fill="#5B8CFF"/>
+<rect x="106" y="10" width="20" height="20" rx="2.5" fill="#5B8CFF"/>
+<rect x="10" y="34" width="20" height="20" rx="2.5" fill="#F062B0"/>
+<rect x="34" y="58" width="20" height="20" rx="2.5" fill="#FF5C5C"/>
+<rect x="58" y="58" width="20" height="20" rx="2.5" fill="#FF5C5C"/>
+<rect x="82" y="58" width="20" height="20" rx="2.5" fill="#FF5C5C"/>
+<rect x="106" y="82" width="20" height="20" rx="2.5" fill="#FFC83D"/>
+<rect x="10" y="106" width="20" height="20" rx="2.5" fill="#3DDC97"/>
+<rect x="34" y="106" width="20" height="20" rx="2.5" fill="#3DDC97"/>
+<rect x="58" y="106" width="20" height="20" rx="2.5" fill="#3DDC97"/>
+<rect x="82" y="106" width="20" height="20" rx="2.5" fill="#3DDC97"/>
+</svg>
